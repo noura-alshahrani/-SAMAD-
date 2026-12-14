@@ -35,6 +35,9 @@
 | [analyze_simulation.py](portfolio/analyze_simulation.py) | سكربت تحليل Python |
 | [queries.sql](portfolio/queries.sql) | استعلامات SQL توضيحية |
 | [SAMAD_Dashboard.html](portfolio/SAMAD_Dashboard.html) | معاينة داشبورد تفاعلية |
+## الحقوق
+© 2026 نوره عايض الشهراني. جميع الحقوق محفوظة.
+يُمنع نسخ أو إعادة استخدام المشروع أو جزء منه بدون إذن كتابي.
 | [PowerBI_Build_Guide.md](portfolio/PowerBI_Build_Guide.md) | دليل بناء اللوحة في Power BI |
 
 ## المبتكرة
