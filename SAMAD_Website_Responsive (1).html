@@ -1,0 +1,1879 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سَمَاد | SAMAD — منظومة وكلاء الذكاء الاصطناعي لإدارة الفائض الغذائي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['IBM Plex Sans Arabic', 'Cairo', 'sans-serif'],
+                        display: ['Cairo', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FAF8F4',
+                            100: '#F4F1EA',
+                            200: '#EFECE6',
+                            300: '#E2DDD1',
+                        },
+                        forest: {
+                            700: '#2A4E33',
+                            800: '#243F2A',
+                            900: '#1D3723',
+                            950: '#112215',
+                        },
+                        sage: {
+                            200: '#DCE4C4',
+                            300: '#C5D1A5',
+                            400: '#A4A98E',
+                            500: '#8E9575',
+                        },
+                        baked: {
+                            400: '#E3B86E',
+                            500: '#D4A359',
+                            600: '#B58338',
+                        },
+                        olive: {
+                            800: '#383B24',
+                            900: '#242617',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'IBM Plex Sans Arabic', 'Cairo', sans-serif;
+            background-color: #F4F1EA;
+            color: #242617;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Cairo', sans-serif;
+        }
+        .ltr-code {
+            direction: ltr;
+            text-align: left;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Subtle Botanical Grid */
+        .botanical-grid {
+            background-size: 48px 48px;
+            background-image: 
+                linear-gradient(to right, rgba(29, 55, 35, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(29, 55, 35, 0.04) 1px, transparent 1px);
+        }
+
+        /* Hero Levitation & Slow Emblem Rotation */
+        @keyframes levitate {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(-1deg); }
+        }
+        .animate-levitate {
+            animation: levitate 5.5s ease-in-out infinite;
+        }
+
+        @keyframes slowSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-slow-spin {
+            animation: slowSpin 38s linear infinite;
+        }
+
+        /* Choreographed Scroll Entrance, Exit & Rotation System */
+        .scroll-motion {
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            transition-delay: var(--stagger, 0ms);
+            will-change: opacity, transform;
+        }
+
+        /* Default visible fallback; JS adds .motion-armed to enable entrance/exit */
+        .motion-armed .anim-right:not(.in-view) {
+            opacity: 0;
+            transform: translateX(65px);
+        }
+        .motion-armed .anim-left:not(.in-view) {
+            opacity: 0;
+            transform: translateX(-65px);
+        }
+        .motion-armed .anim-rotate:not(.in-view) {
+            opacity: 0;
+            transform: perspective(900px) rotateY(-14deg) rotateZ(-2.5deg) scale(0.94);
+        }
+        .motion-armed .anim-up:not(.in-view) {
+            opacity: 0;
+            transform: translateY(45px);
+        }
+        .motion-armed .scroll-motion.in-view {
+            opacity: 1;
+            transform: perspective(900px) translateX(0) translateY(0) rotateY(0deg) rotateZ(0deg) scale(1);
+        }
+
+        /* Interactive 3D Tilt Card */
+        .tilt-card {
+            transition: transform 0.25s ease-out, box-shadow 0.3s ease;
+            transform-style: preserve-3d;
+        }
+        .tilt-card:hover {
+            box-shadow: 0 22px 40px -14px rgba(29, 55, 35, 0.16);
+        }
+
+        /* Active Node Pulse */
+        @keyframes amberPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(212, 163, 89, 0.6); }
+            50% { box-shadow: 0 0 0 10px rgba(212, 163, 89, 0); }
+        }
+        .node-running {
+            animation: amberPulse 1.2s infinite;
+        }
+
+        /* Radar Sweep */
+        @keyframes radarSweep {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .radar-spinner {
+            animation: radarSweep 2s linear infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #EFECE6; }
+        ::-webkit-scrollbar-thumb { background: #8E9575; border-radius: 999px; }
+    
+        /* Enhanced Entry Animations */
+        .anim-right.in-view, .anim-left.in-view, .anim-up.in-view, .anim-rotate.in-view {
+            transition-duration: 0.9s;
+            transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .motion-armed .anim-rotate:not(.in-view) {
+            transform: perspective(1200px) rotateY(-22deg) rotateX(8deg) scale(0.88) translateY(30px);
+        }
+        .motion-armed .anim-up:not(.in-view) {
+            transform: translateY(60px) scale(0.95);
+        }
+
+        /* Button hover and click feedback */
+        button, .nav-link, .mob-link {
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        button:active {
+            transform: scale(0.96);
+        }
+        .nav-link:hover, .mob-link:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Number counter glow */
+        .kpi-counter {
+            display: inline-block;
+            transition: transform 0.25s ease;
+            font-variant-numeric: tabular-nums;
+        }
+        .kpi-counter.counting {
+            color: #D4A359;
+            animation: counterGlow 0.6s ease infinite alternate;
+        }
+        @keyframes counterGlow {
+            from { text-shadow: 0 0 0 transparent; }
+            to { text-shadow: 0 0 12px rgba(212,163,89,0.55); }
+        }
+
+        /* Story pane fade */
+        .story-pane {
+            animation: fadeSlide 0.5s ease forwards;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Card hover lift */
+        .tilt-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .tilt-card:hover {
+            transform: translateY(-6px) scale(1.02);
+        }
+
+    
+        /* Strong click & interaction feedback */
+        .click-bounce {
+            animation: clickBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        @keyframes clickBounce {
+            0% { transform: scale(1); }
+            40% { transform: scale(0.92); }
+            70% { transform: scale(1.04); }
+            100% { transform: scale(1); }
+        }
+
+        .story-pane {
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .story-pane.hidden {
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+        }
+        .story-pane:not(.hidden) {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        button:active, .nav-link:active, .mob-link:active, .mob-preset-btn:active {
+            transform: scale(0.94) !important;
+            transition: transform 0.1s;
+        }
+
+        .pipeline-active {
+            animation: pipelinePulse 0.6s ease;
+        }
+        @keyframes pipelinePulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); box-shadow: 0 0 0 4px rgba(212,163,89,0.3); }
+            100% { transform: scale(1); }
+        }
+
+        /* ============================================================ */
+        /* CLEAN SIMULATOR SPLIT LAYOUT                                 */
+        /* Desktop (>=1024px): phone on visual RIGHT, backstage LEFT    */
+        /* Mobile: stacked (phone first, then backstage)                */
+        /* ============================================================ */
+        #simulator .simulator-split {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.75rem;
+            width: 100%;
+        }
+
+        #simulator .backstage-wrapper {
+            width: 100%;
+            max-width: 760px;
+        }
+
+        #simulator .phone-column {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        @media (min-width: 1024px) {
+            #simulator .simulator-split {
+                flex-direction: row;
+                direction: ltr;                 /* absolute left/right control */
+                align-items: flex-start;
+                justify-content: center;
+                gap: 2.25rem;
+            }
+            #simulator .backstage-wrapper {
+                order: 1;                       /* LEFT */
+                flex: 1 1 0%;
+                min-width: 0;
+                max-width: 720px;
+                direction: rtl;                 /* restore Arabic text flow */
+            }
+            #simulator .phone-column {
+                order: 2;                       /* RIGHT */
+                flex: 0 0 380px;
+                width: 380px;
+                max-width: 400px;
+                direction: rtl;
+                position: sticky;
+                top: 6.5rem;
+                align-self: flex-start;
+            }
+            #simulator .backstage-wrapper > * + * {
+                margin-top: 1rem;
+            }
+        }
+
+        @media (max-width: 1023px) {
+            #simulator .phone-column { order: 1; }
+            #simulator .backstage-wrapper { order: 2; }
+        }
+
+    </style>
+</head>
+<body class="botanical-grid antialiased selection:bg-sage-300 selection:text-forest-950">
+
+    <!-- ===================================================================== -->
+    <!-- STICKY NAVIGATION BAR & READING PROGRESS                              -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-50 backdrop-blur-xl bg-cream-100/90 border-b border-cream-300 shadow-sm">
+        <div class="w-full h-1 bg-cream-200 overflow-hidden">
+            <div id="scroll-progress-bar" class="h-full w-0 bg-gradient-to-l from-forest-900 via-baked-500 to-sage-500 transition-[width] duration-150"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Brand Identity -->
+                <button type="button" onclick="scrollToSection('hero')" class="flex items-center gap-3 group text-right focus:outline-none">
+                    <div class="w-11 h-11 rounded-2xl bg-forest-900 flex items-center justify-center shadow-md group-hover:rotate-6 transition-transform">
+                        <svg class="w-6 h-6 text-sage-300" viewBox="0 0 36 36" fill="none">
+                            <path d="M7 22C11 22 12.5 18 15 18C17.5 18 18.5 22 21.5 22C24.5 22 26 16 29 14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+                            <path d="M13 11L21 8" stroke="#D4A359" stroke-width="2.4" stroke-linecap="round"/>
+                            <circle cx="26" cy="24" r="2.2" fill="#D4A359"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-display font-black text-2xl text-forest-900">سَمَاد</span>
+                            <span class="font-mono text-xs font-bold tracking-widest text-baked-600 border-r border-cream-300 pr-2">SAMAD</span>
+                        </div>
+                        <p class="text-[11px] text-olive-800 hidden sm:block">منظومة وكلاء الذكاء الاصطناعي لإدارة الفائض الغذائي</p>
+                    </div>
+                </button>
+
+                <!-- Desktop Navigation Pills -->
+                <nav class="hidden md:flex items-center gap-1.5 bg-cream-200/90 p-1.5 rounded-2xl border border-cream-300">
+                    <button type="button" data-nav="hero" onclick="scrollToSection('hero')" class="nav-link px-4 py-2 rounded-xl text-sm font-bold bg-forest-900 text-cream-50 shadow-sm transition">
+                        الرئيسية
+                    </button>
+                    <button type="button" data-nav="story" onclick="scrollToSection('story')" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold text-olive-800 hover:text-forest-900 transition">
+                        ملفات القصة
+                    </button>
+                    <button type="button" data-nav="simulator" onclick="scrollToSection('simulator')" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold text-olive-800 hover:text-forest-900 transition flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-baked-500 animate-ping"></span>
+                        التطبيق الواقعي
+                    </button>
+                    <button type="button" data-nav="architecture" onclick="scrollToSection('architecture')" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold text-olive-800 hover:text-forest-900 transition">
+                        المعمارية
+                    </button>
+                    <button type="button" data-nav="impact" onclick="scrollToSection('impact')" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold text-olive-800 hover:text-forest-900 transition">الأثر المتوقع</button>
+                    <button type="button" data-nav="roadmap" onclick="scrollToSection('roadmap')" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold text-olive-800 hover:text-forest-900 transition">
+                        المحطات والمنهج
+                    </button>
+                </nav>
+
+                <!-- Action CTA -->
+                <button type="button" onclick="scrollToSection('simulator')" class="px-4 sm:px-5 py-2.5 rounded-2xl bg-baked-500 hover:bg-baked-400 text-forest-950 font-display font-extrabold text-xs sm:text-sm shadow-md hover:-translate-y-0.5 transition-all flex items-center gap-2">
+                    <span>جرّب المحاكي الحي</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                </button>
+            </div>
+
+            <!-- Mobile Horizontal Nav -->
+            <div class="flex md:hidden gap-2 overflow-x-auto pb-3 pt-1">
+                <button type="button" data-nav="hero" onclick="scrollToSection('hero')" class="mob-link px-3.5 py-1.5 rounded-xl text-xs font-bold bg-forest-900 text-cream-50 whitespace-nowrap">الرئيسية</button>
+                <button type="button" data-nav="story" onclick="scrollToSection('story')" class="mob-link px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cream-200 text-olive-900 whitespace-nowrap">ملفات القصة</button>
+                <button type="button" data-nav="simulator" onclick="scrollToSection('simulator')" class="mob-link px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cream-200 text-olive-900 whitespace-nowrap">التطبيق الواقعي</button>
+                <button type="button" data-nav="architecture" onclick="scrollToSection('architecture')" class="mob-link px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cream-200 text-olive-900 whitespace-nowrap">المعمارية</button>
+                <button type="button" data-nav="impact" onclick="scrollToSection('impact')" class="mob-link px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cream-200 text-olive-900 whitespace-nowrap">الأثر</button>
+                <button type="button" data-nav="roadmap" onclick="scrollToSection('roadmap')" class="mob-link px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cream-200 text-olive-900 whitespace-nowrap">المحطات والمنهج</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 1. HERO SECTION (#hero)                                               -->
+    <!-- ===================================================================== -->
+    <section id="hero" class="relative pt-12 pb-20 sm:pt-16 sm:pb-28 overflow-hidden">
+        <div class="absolute -top-20 right-1/4 w-[28rem] h-[28rem] bg-sage-300/35 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-10 w-96 h-96 bg-baked-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Right Narrative Column (7 Cols) -->
+                <div class="lg:col-span-7 lg:col-span-7 space-y-6 text-right scroll-motion anim-right in-view">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-cream-50 border border-cream-300 shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-baked-500"></span>
+                        <span class="text-xs font-bold text-forest-900">مشروع بناء وكيل | نوره عايض الشهراني</span>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-4">
+                        <h1 class="font-display font-black text-6xl sm:text-7xl lg:text-8xl tracking-tight text-forest-900 leading-none">
+                            سَمَاد
+                        </h1>
+                        <div class="flex flex-col">
+                            <span class="font-mono font-extrabold text-2xl sm:text-4xl tracking-[0.25em] text-baked-600">
+                                SAMAD
+                            </span>
+                            <span class="text-xs sm:text-sm font-bold text-olive-800">
+                                منظومة وكلاء ذكاء اصطناعي لإدارة الفائض الغذائي وسلاسل الإمداد
+                            </span>
+                        </div>
+                    </div>
+
+                    <blockquote class="relative pr-5 border-r-4 border-baked-500 py-1">
+                        <p class="font-display font-bold text-xl sm:text-2xl lg:text-3xl text-olive-900 leading-relaxed">
+                            «من تخصص <span class="text-baked-600 underline decoration-baked-500/60 decoration-2 underline-offset-8">نظم المعلومات</span> في تشخيص الفجوات الواقعية... إلى ابتكار نظام وكلاء ذكي يُنقذ النعمة قبل أن تُهدر.»
+                        </p>
+                        <p class="text-sm sm:text-base text-olive-800 mt-3 leading-relaxed max-w-2xl">
+                            بحثتُ في الواقع التشغيلي بالمملكة العربية السعودية عن إشكالية هدر الفائض الغذائي وتشتت سلاسل الإمداد بين الفنادق والمخابز والجمعيات، فابتكرتُ <strong>«سَمَاد»</strong> كمنظومة وكلاء مستقلة (<span class="font-mono text-xs font-bold text-baked-600">LangGraph Multi-Agent</span>) تحل هذه الفجوة بقرارات لحظية تراعي حرارة الطقس، صلاحية الغذاء، وسعة التخزين.
+                        </p>
+                    </blockquote>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <button type="button" onclick="scrollToSection('story')" class="px-7 py-4 rounded-2xl bg-forest-900 hover:bg-forest-800 text-cream-50 font-display font-extrabold text-base shadow-lg hover:-translate-y-1 transition-all flex items-center gap-3">
+                            <span>استكشاف ملفات القصة</span>
+                            <svg class="w-5 h-5 text-sage-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+                        </button>
+
+                        <button type="button" onclick="scrollToSection('simulator')" class="px-7 py-4 rounded-2xl bg-cream-50 hover:bg-white text-forest-900 font-display font-extrabold text-base border-2 border-baked-500 shadow-md hover:-translate-y-1 transition-all flex items-center gap-3">
+                            <span>تشغيل التطبيق الواقعي</span>
+                            <svg class="w-5 h-5 text-baked-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Left Artistic Emblem & Bakery Visual Card (5 Cols) -->
+                <div class="lg:col-span-5 lg:col-span-5 scroll-motion anim-rotate in-view">
+                    <div class="animate-levitate tilt-card group relative rounded-[2.25rem] bg-forest-900 p-4 sm:p-5 border-2 border-sage-300/40 shadow-2xl overflow-hidden">
+                        <div class="text-center text-[11px] font-mono text-sage-200 leading-relaxed mb-2 px-2">
+                            Freshly rescued surplus, orchestrated with intelligence.<br>
+                            SAMAD transforms food surplus into sustainable value.
+                        </div>
+
+                        <!-- Calligraphic SAMAD SVG -->
+                        <div class="relative z-20 flex justify-center -mb-7 pointer-events-none">
+                            <svg class="w-60 sm:w-72 h-24 drop-shadow-[0_10px_18px_rgba(17,34,21,0.9)]" viewBox="0 0 340 110" fill="none">
+                                <path d="M292 58C288 72 276 76 268 72C261 68 260 58 260 58C257 69 246 75 237 72C229 69 228 58 228 58C223 70 210 76 196 74C182 72 175 64 166 56C157 48 144 48 136 56C128 64 134 76 146 76C157 76 163 66 158 58" stroke="#C5D1A5" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M136 58C124 72 108 75 96 74C84 73 78 63 78 46L78 24" stroke="#C5D1A5" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M56 36C44 38 35 46 35 56C35 67 45 74 62 73" stroke="#C5D1A5" stroke-width="11" stroke-linecap="round"/>
+                                <path d="M225 22L265 10" stroke="#DCE4C4" stroke-width="6.5" stroke-linecap="round"/>
+                                <path d="M148 26L182 15" stroke="#DCE4C4" stroke-width="6.5" stroke-linecap="round"/>
+                                <path d="M292 58C288 72 276 76 268 72M237 72C229 69 228 58 228 58M146 76C157 76 163 66 158 58" stroke="#D4A359" stroke-width="2.5" stroke-linecap="round" opacity="0.95"/>
+                            </svg>
+                        </div>
+
+                        <!-- Bakery Basket Visual -->
+                        <div class="relative aspect-[4/3.8] rounded-[1.6rem] overflow-hidden bg-forest-950 border border-sage-300/25">
+                            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1000&q=80" 
+                                 onerror="this.src='https://placehold.co/800x760/1D3723/C5D1A5?text=SAMAD+Artisan+Surplus'"
+                                 alt="مخبوزات طازجة — منظومة سَمَاد" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-forest-950/15 to-transparent"></div>
+
+                            <div class="absolute bottom-3.5 right-3.5 left-3.5 rounded-2xl bg-forest-950/85 backdrop-blur-md p-3.5 border border-sage-300/30 flex items-center justify-between gap-3">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-9 h-9 rounded-xl bg-sage-300 text-forest-950 flex items-center justify-center font-bold shrink-0">🌾</span>
+                                    <div>
+                                        <div class="font-display font-bold text-xs sm:text-sm text-cream-50">حفظ النعمة + التدوير العضوي</div>
+                                        <div class="font-mono text-[10px] text-sage-300">LangGraph + SFDA RAG + Live Weather</div>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-lg bg-baked-500/25 text-baked-400 border border-baked-500/50 font-mono text-[10px] font-bold">
+                                    LIVE AI
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Animated Impact Counters -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mt-14">
+                <div style="--stagger: 0ms;" class="scroll-motion anim-up tilt-card bg-cream-50 rounded-3xl p-4 sm:p-5 border border-cream-300 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-olive-800">وجبة قابلة للإنقاذ سنوياً</span>
+                        <span class="w-8 h-8 rounded-xl bg-sage-300/40 text-forest-900 flex items-center justify-center text-sm">🌿</span>
+                    </div>
+                    <div class="font-display font-black text-3xl sm:text-4xl text-forest-900 ltr-code text-right">
+                        +<span class="kpi-counter" data-target="4.2" data-decimals="1">0</span>M
+                    </div>
+                    <p class="text-xs text-olive-800 mt-1.5">تحويل الفائض إلى إطعام وتدوير مستدام</p>
+                </div>
+
+                <div style="--stagger: 100ms;" class="scroll-motion anim-up tilt-card bg-cream-50 rounded-3xl p-4 sm:p-5 border border-cream-300 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-olive-800">متوسط المطابقة والتوجيه</span>
+                        <span class="w-8 h-8 rounded-xl bg-baked-500/20 text-baked-600 flex items-center justify-center text-sm">⚡</span>
+                    </div>
+                    <div class="font-display font-black text-3xl sm:text-4xl text-forest-900">
+                        &lt; <span class="kpi-counter" data-target="18" data-decimals="0">0</span> <span class="text-lg font-bold text-baked-600">دقيقة</span>
+                    </div>
+                    <p class="text-xs text-olive-800 mt-1.5">استجابة لحظية قبل انتهاء صلاحية الغذاء</p>
+                </div>
+
+                <div style="--stagger: 200ms;" class="scroll-motion anim-up tilt-card bg-cream-50 rounded-3xl p-4 sm:p-5 border border-cream-300 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-olive-800">وكلاء ذكاء اصطناعي متخصصون</span>
+                        <span class="w-8 h-8 rounded-xl bg-sage-300/40 text-forest-900 flex items-center justify-center text-sm">◈</span>
+                    </div>
+                    <div class="font-display font-black text-3xl sm:text-4xl text-forest-900">
+                        <span class="kpi-counter" data-target="4" data-decimals="0">0</span> <span class="text-lg font-bold text-forest-800">وكلاء</span>
+                    </div>
+                    <p class="text-xs text-olive-800 mt-1.5">تنسيق ذاتي متكامل عبر StateGraph</p>
+                </div>
+
+                <div style="--stagger: 300ms;" class="scroll-motion anim-up tilt-card bg-cream-50 rounded-3xl p-4 sm:p-5 border border-cream-300 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-olive-800">دقة الامتثال لسلامة الغذاء</span>
+                        <span class="w-8 h-8 rounded-xl bg-sage-300/40 text-forest-900 flex items-center justify-center text-sm">✓</span>
+                    </div>
+                    <div class="font-display font-black text-3xl sm:text-4xl text-forest-900 ltr-code text-right">
+                        <span class="kpi-counter" data-target="99.4" data-decimals="1">0</span>%
+                    </div>
+                    <p class="text-xs text-olive-800 mt-1.5">مطابقة صارمة لاشتراطات SFDA</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2. STORY FOLDERS SECTION (#story — لماذا سَمَاد؟)                     -->
+    <!-- ===================================================================== -->
+    <section id="story" class="py-14 sm:py-20 bg-cream-200/80 border-t border-cream-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10 scroll-motion anim-up">
+                <span class="px-4 py-1.5 rounded-full text-xs font-bold bg-cream-50 text-baked-600 border border-cream-300 shadow-sm">
+                    ملفات القصة التفاعلية — WHY SAMAD?
+                </span>
+                <h2 class="font-display font-black text-3xl sm:text-5xl text-forest-900 mt-4">
+                    لماذا «سَمَاد»؟ الدافع، الإشكالية، والابتكار
+                </h2>
+                <p class="text-sm sm:text-base text-olive-800 mt-3 leading-relaxed">
+                    تنقّلي بين ملفات القصة الثلاثة أدناه لاكتشاف كيف انطلقت الفكرة من تخصص نظم المعلومات لمعالجة فجوة حقيقية في المملكة.
+                </p>
+            </div>
+
+            <!-- Interactive Layered Folder Tabs -->
+            <div class="max-w-5xl mx-auto mb-10 scroll-motion anim-rotate">
+                <div class="grid grid-cols-3 gap-2 sm:gap-3 px-2 sm:px-6">
+                    <button type="button" id="tab-btn-why" onclick="switchStoryFile('why')" class="text-right p-4 sm:p-5 rounded-t-2xl bg-forest-900 text-cream-50 border-t-2 border-x border-baked-500 shadow-lg transition-all relative z-20">
+                        <div class="font-mono text-[10px] sm:text-xs font-bold text-baked-400">FILE 01 // IS METHODOLOGY</div>
+                        <div class="font-display font-extrabold text-sm sm:text-lg mt-1">لماذا اخترت هذا المشروع؟</div>
+                    </button>
+
+                    <button type="button" id="tab-btn-problem" onclick="switchStoryFile('problem')" class="text-right p-4 sm:p-5 rounded-t-2xl bg-cream-50 text-olive-800 hover:bg-white border-t border-x border-cream-300 transition-all relative z-10">
+                        <div class="font-mono text-[10px] sm:text-xs font-bold text-sage-500">FILE 02 // REAL GAP</div>
+                        <div class="font-display font-extrabold text-sm sm:text-lg mt-1">الإشكالية الواقعية في السعودية</div>
+                    </button>
+
+                    <button type="button" id="tab-btn-solution" onclick="switchStoryFile('solution')" class="text-right p-4 sm:p-5 rounded-t-2xl bg-cream-50 text-olive-800 hover:bg-white border-t border-x border-cream-300 transition-all relative z-10">
+                        <div class="font-mono text-[10px] sm:text-xs font-bold text-sage-500">FILE 03 // AI INNOVATION</div>
+                        <div class="font-display font-extrabold text-sm sm:text-lg mt-1">كيف يحلها «سَمَاد» بابتكار؟</div>
+                    </button>
+                </div>
+
+                <!-- Expanded Folder Stage -->
+                <div class="bg-cream-50 rounded-3xl p-6 sm:p-10 border-2 border-forest-900/15 shadow-xl relative z-20 -mt-1">
+                    <!-- File 01 Content -->
+                    <div id="story-file-why" class="story-pane grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7 lg:col-span-7 space-y-4 text-right">
+                            <span class="inline-block px-3 py-1 rounded-xl text-xs font-bold bg-sage-300/40 text-forest-900">
+                                منهجية نظم المعلومات (01)
+                            </span>
+                            <h3 class="font-display font-black text-2xl sm:text-3xl text-forest-900">
+                                تشخيص الفجوات التشغيلية وتحويلها إلى أنظمة ذكية متكاملة
+                            </h3>
+                            <p class="text-sm sm:text-base text-olive-800 leading-relaxed">
+                                بصفتي أخصائية في <strong>نظم المعلومات (Information Systems)</strong>، ترتكز مهمتي الأساسية على دراسة الواقع الميداني، رصد العمليات المتعثرة أو المهدورة، وتصميم حلول تقنية ذكية تربط البيانات والقرارات لخدمة المجتمع. وعندما بحثتُ في تحديات الاستدامة في السعودية، وجدتُ أن هدر الفائض الغذائي ليس نقصاً في النوايا الخيرية، بل هو <strong>فجوة في تدفق المعلومات والقرار اللحظي</strong> — ومن هنا ابتكرتُ «سَمَاد».
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                                <div class="p-3.5 rounded-2xl bg-cream-100 border border-cream-300">
+                                    <div class="font-bold text-xs text-forest-900">تحليل الفجوة قبل التقنية</div>
+                                    <p class="text-xs text-olive-800 mt-1">تحديد نقطة الضعف الحقيقية: تأخر المطابقة وتلف الغذاء أثناء التنسيق اليدوي.</p>
+                                </div>
+                                <div class="p-3.5 rounded-2xl bg-cream-100 border border-cream-300">
+                                    <div class="font-bold text-xs text-forest-900">أتمتة اتخاذ القرار</div>
+                                    <p class="text-xs text-olive-800 mt-1">استبدال الانتظار السلبي بوكلاء ذكاء اصطناعي يتصرفون فورياً.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-5 lg:col-span-5">
+                            <div class="rounded-2xl bg-forest-900 p-6 text-cream-50 space-y-4 shadow-lg border border-sage-300/25">
+                                <div class="font-mono text-xs text-baked-400">INFORMATION SYSTEMS PERSPECTIVE</div>
+                                <p class="font-display font-bold text-lg leading-relaxed">
+                                    «نظم المعلومات ليست مجرد قواعد بيانات؛ بل هي العقل الذي يربط المعلومة بالقرار الصحيح في اللحظة الحاسمة.»
+                                </p>
+                                <div class="pt-3 border-t border-forest-800 flex items-center justify-between text-xs text-sage-300">
+                                    <span>ابتكار: نوره عايض الشهراني</span>
+                                    <span class="font-mono">IS & AI AGENTS</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- File 02 Content -->
+                    <div id="story-file-problem" class="story-pane hidden grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7 lg:col-span-7 space-y-4 text-right">
+                            <span class="inline-block px-3 py-1 rounded-xl text-xs font-bold bg-baked-500/20 text-baked-600">
+                                الإشكالية الواقعية في السعودية (02)
+                            </span>
+                            <h3 class="font-display font-black text-2xl sm:text-3xl text-forest-900">
+                                لماذا تعجز التطبيقات التقليدية عن إنقاذ الفائض الغذائي؟
+                            </h3>
+                            <p class="text-sm sm:text-base text-olive-800 leading-relaxed">
+                                المنصات الحالية تعمل كـ <strong>«لوحة إعلانات ساكنة»</strong>؛ يرفع الفندق أو المخبز إعلان الفائض وينتظر متطوعاً يراه! في الواقع السعودي، هذا النموذج يفشل لثلاثة أسباب حاسمة:
+                            </p>
+                            <ul class="space-y-2.5 text-xs sm:text-sm text-olive-900">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-5 h-5 rounded-full bg-baked-500 text-forest-950 font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                    <span><strong>سباق الزمن:</strong> الطعام المطبوخ في الولائم والفنادق يفقد صلاحيته الآمنة خلال <strong>ساعتين فقط</strong>.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-5 h-5 rounded-full bg-baked-500 text-forest-950 font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                    <span><strong>حرارة الطقس في المملكة:</strong> ارتفاع الحرارة صيفاً يسرّع تلف الغذاء ويتطلب مركبات مبردة ومسارات سريعة.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-5 h-5 rounded-full bg-baked-500 text-forest-950 font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                    <span><strong>تباين سعة ثلاجات الجمعيات:</strong> غياب الرؤية اللحظية لسعة الجمعيات يؤدي لرفض الشحنات أو تلفها في الطريق.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="lg:col-span-5 lg:col-span-5">
+                            <div class="rounded-2xl bg-cream-100 p-5 border border-cream-300 space-y-3">
+                                <div class="font-mono text-xs font-bold text-baked-600">CRITICAL OPERATIONAL GAPS</div>
+                                <div class="p-3.5 rounded-xl bg-white border border-cream-300 flex justify-between items-center">
+                                    <span class="text-xs font-bold text-olive-900">صلاحية الطعام الساخن</span>
+                                    <span class="font-mono text-xs font-extrabold text-baked-600">≤ 120 دقيقة</span>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-white border border-cream-300 flex justify-between items-center">
+                                    <span class="text-xs font-bold text-olive-900">زمن التنسيق اليدوي المعتاد</span>
+                                    <span class="font-mono text-xs font-extrabold text-baked-600">+65 دقيقة ضائعة</span>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-white border border-cream-300 flex justify-between items-center">
+                                    <span class="text-xs font-bold text-olive-900">الفائض غير الصالح للبشر</span>
+                                    <span class="font-mono text-xs font-extrabold text-baked-600">يُهدر بدل تدويره</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- File 03 Content -->
+                    <div id="story-file-solution" class="story-pane hidden grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7 lg:col-span-7 space-y-4 text-right">
+                            <span class="inline-block px-3 py-1 rounded-xl text-xs font-bold bg-sage-300/40 text-forest-900">
+                                الابتكار الذكي في «سَمَاد» (03)
+                            </span>
+                            <h3 class="font-display font-black text-2xl sm:text-3xl text-forest-900">
+                                محرك قرار ذاتي من 4 وكلاء يوجّه كل شحنة لمسارها الأمثل
+                            </h3>
+                            <p class="text-sm sm:text-base text-olive-800 leading-relaxed">
+                                يحوّل <strong>«سَمَاد»</strong> البلاغ البسيط إلى عملية استجابة ذاتية متكاملة؛ حيث يقيس الوكلاء الصلاحية المتبقية، حرارة الطقس، وسعة الجمعيات، ليقرروا فوراً بين مسارين مستدامين:
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div class="p-4 rounded-2xl bg-forest-900 text-cream-50">
+                                    <div class="font-bold text-xs text-sage-300">المسار الأول: حفظ النعمة (إطعام آمن)</div>
+                                    <p class="text-xs text-cream-200 mt-1.5">حجز سعة فورية في أقرب جمعية خيرية وتوجيه مركبة نقل مبردة قبل انتهاء الصلاحية.</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-baked-500 text-forest-950">
+                                    <div class="font-bold text-xs">المسار الثاني: التدوير العضوي (سَمَاد)</div>
+                                    <p class="text-xs mt-1.5">عند ارتفاع الحرارة أو امتلاء الجمعيات، تُحوَّل الشحنة تلقائياً لمصانع الأسمدة العضوية والأعلاف.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-5 lg:col-span-5">
+                            <div class="rounded-2xl bg-forest-900 text-cream-50 p-6 border border-sage-300/30 space-y-3">
+                                <div class="font-mono text-xs text-sage-300">ZERO-WASTE ORCHESTRATION</div>
+                                <div class="text-xs space-y-2.5 leading-relaxed">
+                                    <div class="flex items-center gap-2"><span class="text-sage-300 font-bold">✓</span> مطابقة مكانية وزمنية في أقل من 18 دقيقة</div>
+                                    <div class="flex items-center gap-2"><span class="text-sage-300 font-bold">✓</span> امتثال صارم لمعايير سلامة الغذاء (SFDA)</div>
+                                    <div class="flex items-center gap-2"><span class="text-sage-300 font-bold">✓</span> إصدار فوري لشهادة الأثر البيئي ESG Certificate</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 Interactive Summary Cards (Slide Right, Up, Left) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div style="--stagger: 0ms;" onclick="switchStoryFile('why')" class="scroll-motion anim-right tilt-card cursor-pointer bg-cream-50 rounded-3xl p-6 border border-cream-300">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-mono text-xs font-bold text-baked-600">01 // نظم المعلومات</span>
+                        <span class="w-8 h-8 rounded-xl bg-forest-900 text-sage-300 flex items-center justify-center font-bold text-xs">01</span>
+                    </div>
+                    <h4 class="font-display font-extrabold text-lg text-forest-900 mb-2">لماذا اخترت هذا المشروع؟</h4>
+                    <p class="text-xs sm:text-sm text-olive-800 leading-relaxed">
+                        من صميم تخصصي في نظم المعلومات؛ بحثتُ عن مشكلة تشغيلية حقيقية في المملكة وحوّلتها إلى نظام ذكي متكامل.
+                    </p>
+                </div>
+
+                <div style="--stagger: 120ms;" onclick="switchStoryFile('problem')" class="scroll-motion anim-up tilt-card cursor-pointer bg-cream-50 rounded-3xl p-6 border border-cream-300">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-mono text-xs font-bold text-baked-600">02 // الفجوة الواقعية</span>
+                        <span class="w-8 h-8 rounded-xl bg-baked-500 text-forest-950 flex items-center justify-center font-bold text-xs">02</span>
+                    </div>
+                    <h4 class="font-display font-extrabold text-lg text-forest-900 mb-2">الإشكالية الواقعية في السعودية</h4>
+                    <p class="text-xs sm:text-sm text-olive-800 leading-relaxed">
+                        قِصر صلاحية الطعام الساخن، حرارة الطقس، وامتلاء ثلاجات الجمعيات تجعل التنسيق اليدوي عاجزاً عن الإنقاذ.
+                    </p>
+                </div>
+
+                <div style="--stagger: 240ms;" onclick="switchStoryFile('solution')" class="scroll-motion anim-left tilt-card cursor-pointer bg-cream-50 rounded-3xl p-6 border border-cream-300">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-mono text-xs font-bold text-baked-600">03 // الحل الابتكاري</span>
+                        <span class="w-8 h-8 rounded-xl bg-forest-900 text-sage-300 flex items-center justify-center font-bold text-xs">03</span>
+                    </div>
+                    <h4 class="font-display font-extrabold text-lg text-forest-900 mb-2">كيف يحلها «سَمَاد» بابتكار؟</h4>
+                    <p class="text-xs sm:text-sm text-olive-800 leading-relaxed">
+                        فريق من 4 وكلاء يوجه الشحنة ذاتياً للإطعام الخيري المبرد أو التدوير العضوي مع توثيق ESG فوري.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. DEEP FOREST GREEN VISUAL DIVIDER (#forest-break)                   -->
+    <!-- ===================================================================== -->
+    <section id="forest-break" class="relative py-20 sm:py-28 bg-forest-900 text-cream-50 overflow-hidden border-y-4 border-baked-500/70">
+        <!-- Decorative Rotating Botanical Geometry -->
+        <div class="absolute -left-24 -top-24 w-96 h-96 opacity-15 pointer-events-none animate-slow-spin">
+            <svg viewBox="0 0 200 200" fill="none" class="w-full h-full text-sage-300">
+                <circle cx="100" cy="100" r="90" stroke="currentColor" stroke-width="1.5" stroke-dasharray="8 8"/>
+                <circle cx="100" cy="100" r="65" stroke="#D4A359" stroke-width="1.5"/>
+                <polygon points="100,15 185,100 100,185 15,100" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+        </div>
+        <div class="absolute -right-20 -bottom-24 w-80 h-80 bg-sage-400/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-6 scroll-motion anim-rotate">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-forest-800 text-sage-300 border border-sage-300/30 font-mono text-xs font-bold">
+                <span>FAIDH TO SAMAD // ZERO-WASTE PHILOSOPHY</span>
+            </span>
+
+            <h2 class="font-display font-black text-3xl sm:text-5xl lg:text-6xl text-cream-50 leading-tight">
+                «من فائضٍ مهدور في دقائق.. إلى <span class="text-baked-400">قيمةٍ مستدامة</span> تغذّي الإنسان والأرض»
+            </h2>
+
+            <p class="text-sm sm:text-lg text-sage-200 max-w-2xl mx-auto leading-relaxed">
+                انتقلي الآن إلى غرفة العمليات التفاعلية لتختبري بنفسك كيف يتلقى «سَمَاد» بلاغ الفائض في الرياض، يفحص الطقس والسعة، ويتخذ القرار الذكي في ثوانٍ.
+            </p>
+
+            <div class="pt-2">
+                <button type="button" onclick="scrollToSection('simulator')" class="px-8 py-4 rounded-2xl bg-baked-500 hover:bg-baked-400 text-forest-950 font-display font-extrabold text-base shadow-xl hover:scale-105 transition-all inline-flex items-center gap-3">
+                    <span>ابدئي تجربة المحاكي التفاعلي في الرياض</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. REALISTIC LIVE APP SIMULATOR (#simulator)                          -->
+    <!-- ===================================================================== -->
+    <section id="simulator" class="py-14 sm:py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10 scroll-motion anim-up">
+                <span class="px-4 py-1.5 rounded-full text-xs font-bold bg-forest-900 text-sage-300 shadow-sm">
+                    التطبيق الواقعي الحي — LIVE SPLIT-SCREEN DEMO
+                </span>
+                <h2 class="font-display font-black text-3xl sm:text-5xl text-forest-900 mt-4">
+                    شاهد التطبيق في يد الشريك.. وعقل الوكلاء في الكواليس
+                </h2>
+                <p class="text-sm sm:text-base text-olive-800 mt-3 leading-relaxed">
+                    على اليمين <strong>واجهة تطبيق الشركاء</strong> كما يستخدمها الفندق أو المخبز، وعلى اليسار <strong>كواليس النظام</strong> التي تُظهر كيف يفكر الوكلاء ويقارنون الوجهات في الرياض لحظة بلحظة.
+                </p>
+            </div>
+
+            <!-- Split-Screen Console: Right = Realistic Mobile App | Left = Live Backstage -->
+            <div class="simulator-split">
+                
+                <!-- ========================================================= -->
+                <!-- RIGHT COLUMN: REALISTIC SMARTPHONE APP UI (5 Cols)        -->
+                <!-- ========================================================= -->
+                <div class="phone-column flex flex-col items-center scroll-motion anim-right">
+                    <div class="mb-3 w-full flex items-center justify-center">
+                        <div class="flex items-center gap-2 px-4 py-1.5 rounded-full bg-cream-50 border border-cream-300 shadow-sm">
+                            <span class="w-2.5 h-2.5 rounded-full bg-forest-800"></span>
+                            <span class="font-display font-extrabold text-xs text-forest-900">1. واجهة التطبيق الحقيقية (شاشة الشريك)</span>
+                        </div>
+                    </div>
+
+                    <!-- Authentic Smartphone Frame -->
+                    <div class="w-full max-w-[400px] rounded-[3rem] bg-forest-950 p-3 shadow-[0_28px_60px_-15px_rgba(17,34,21,0.45)] border-[4px] border-forest-800 relative">
+                        <!-- Top Speaker Notch -->
+                        <div class="w-28 h-5 bg-forest-950 rounded-b-2xl mx-auto absolute top-3 left-1/2 -translate-x-1/2 z-30 flex items-center justify-center gap-2">
+                            <span class="w-10 h-1 rounded-full bg-forest-800"></span>
+                            <span class="w-2 h-2 rounded-full bg-forest-800"></span>
+                        </div>
+
+                        <!-- Inner Mobile Screen -->
+                        <div class="bg-cream-100 rounded-[2.35rem] overflow-hidden min-h-[670px] flex flex-col justify-between relative border border-cream-300">
+                            
+                            <!-- Mobile Status Bar & App Header -->
+                            <div class="bg-forest-900 text-cream-50 pt-7 pb-4 px-5 rounded-b-[1.75rem] shadow-md">
+                                <div class="flex items-center justify-between text-[10px] font-mono text-sage-300 mb-3">
+                                    <span>9:41 AM</span>
+                                    <span>5G • 100%</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2.5">
+                                        <div class="w-9 h-9 rounded-xl bg-sage-300 text-forest-950 flex items-center justify-center font-display font-black text-base shadow">
+                                            س
+                                        </div>
+                                        <div>
+                                            <div class="font-display font-extrabold text-sm leading-tight">تطبيق سَمَاد للشركاء</div>
+                                            <div id="app-partner-badge" class="text-[11px] text-sage-300 font-semibold">فندق الفيصلية • حي العليا</div>
+                                        </div>
+                                    </div>
+                                    <span id="app-live-weather" class="px-2.5 py-1 rounded-xl bg-forest-800 border border-sage-300/30 font-mono text-[11px] font-bold text-baked-400">
+                                        34°م
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- SCREEN STATE 1: PARTNER SURPLUS DISPATCH FORM -->
+                            <div id="mobile-screen-form" class="p-4 sm:p-5 space-y-3.5 flex-1 flex flex-col justify-between">
+                                <div class="space-y-3.5">
+                                    <!-- Quick Scenarios -->
+                                    <div>
+                                        <div class="text-[11px] font-bold text-olive-800 mb-1.5">اختر سيناريو جاهز أو عدّل البيانات بالأسفل:</div>
+                                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                                            <button type="button" onclick="selectMobilePreset('olaya')" id="mob-preset-olaya" class="mob-preset-btn p-2 rounded-xl bg-forest-900 text-cream-50 text-[10px] font-bold text-center shadow-sm transition">
+                                                🏨 بوفيه فندق
+                                                <span class="block font-mono text-[9px] text-sage-300 mt-0.5">العليا • 34°م</span>
+                                            </button>
+                                            <button type="button" onclick="selectMobilePreset('nakheel')" id="mob-preset-nakheel" class="mob-preset-btn p-2 rounded-xl bg-cream-50 text-olive-900 border border-cream-300 text-[10px] font-bold text-center hover:border-forest-900 transition">
+                                                🥖 مخبوزات
+                                                <span class="block font-mono text-[9px] text-baked-600 mt-0.5">النخيل • 27°م</span>
+                                            </button>
+                                            <button type="button" onclick="selectMobilePreset('malaz')" id="mob-preset-malaz" class="mob-preset-btn p-2 rounded-xl bg-cream-50 text-olive-900 border border-cream-300 text-[10px] font-bold text-center hover:border-forest-900 transition">
+                                                ☀️ خضار وتمور
+                                                <span class="block font-mono text-[9px] text-baked-600 mt-0.5">الملز • 44°م</span>
+                                            </button>
+                                            <button type="button" onclick="selectMobilePreset('full')" id="mob-preset-full" class="mob-preset-btn p-2 rounded-xl bg-cream-50 text-olive-900 border border-cream-300 text-[10px] font-bold text-center hover:border-forest-900 transition">
+                                                🚫 ثلاجات ممتلئة
+                                                <span class="block font-mono text-[9px] text-baked-600 mt-0.5">الملقا • 36°م</span>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <!-- District & Food Type -->
+                                    <div class="bg-cream-50 p-3.5 rounded-2xl border border-cream-300 space-y-2.5 shadow-sm">
+                                        <div class="grid grid-cols-2 gap-2.5">
+                                            <div>
+                                                <label for="mob-district" class="block text-[10px] font-bold text-olive-800 mb-1">الحي في الرياض</label>
+                                                <select id="mob-district" onchange="syncPartnerBadge()" class="w-full rounded-xl bg-cream-100 border border-cream-300 p-2 text-xs font-bold text-forest-900 outline-none">
+                                                    <option value="العليا">حي العليا</option>
+                                                    <option value="النخيل">حي النخيل</option>
+                                                    <option value="الملز">حي الملز</option>
+                                                    <option value="الملقا">حي الملقا</option>
+                                                </select>
+                                            </div>
+                                            <div>
+                                                <label for="mob-food-type" class="block text-[10px] font-bold text-olive-800 mb-1">تصنيف الفائض</label>
+                                                <select id="mob-food-type" class="w-full rounded-xl bg-cream-100 border border-cream-300 p-2 text-xs font-bold text-forest-900 outline-none">
+                                                    <option value="وجبات بوفيه ساخنة">وجبات ساخنة</option>
+                                                    <option value="مخبوزات ومعجنات طازجة">مخبوزات طازجة</option>
+                                                    <option value="خضار وفواكه وتمور">خضار وتمور</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <!-- Quantity Control -->
+                                        <div>
+                                            <div class="flex justify-between text-[11px] font-bold text-olive-900 mb-1">
+                                                <label for="mob-qty">الكمية المتوفرة:</label>
+                                                <span id="mob-qty-val" class="font-mono text-forest-900 font-extrabold">45 وجبة / كجم</span>
+                                            </div>
+                                            <input id="mob-qty" type="range" min="15" max="150" step="5" value="45" oninput="document.getElementById('mob-qty-val').textContent = this.value + ' وجبة / كجم'" class="w-full accent-forest-900 cursor-pointer">
+                                        </div>
+
+                                        <!-- Ambient Temp & Shelf Life -->
+                                        <div class="grid grid-cols-2 gap-2.5 pt-1 border-t border-cream-200">
+                                            <div>
+                                                <div class="flex justify-between text-[10px] font-bold text-olive-800 mb-1">
+                                                    <label for="mob-temp">حرارة الجو</label>
+                                                    <span id="mob-temp-val" class="font-mono font-extrabold text-baked-600">34°م</span>
+                                                </div>
+                                                <input id="mob-temp" type="range" min="24" max="46" value="34" oninput="updateMobileTemp(this.value)" class="w-full accent-baked-600 cursor-pointer">
+                                            </div>
+                                            <div>
+                                                <div class="flex justify-between text-[10px] font-bold text-olive-800 mb-1">
+                                                    <label for="mob-shelf">الصلاحية</label>
+                                                    <span id="mob-shelf-val" class="font-mono font-extrabold text-forest-900">110 د</span>
+                                                </div>
+                                                <input id="mob-shelf" type="range" min="30" max="240" step="10" value="110" oninput="document.getElementById('mob-shelf-val').textContent = this.value + ' د'" class="w-full accent-forest-900 cursor-pointer">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Primary Dispatch CTA Button -->
+                                <button type="button" onclick="dispatchMobileSurplus()" class="w-full py-3.5 px-4 rounded-2xl bg-forest-900 hover:bg-forest-800 active:scale-[0.98] text-cream-50 font-display font-extrabold text-sm shadow-lg transition-all flex items-center justify-center gap-2.5">
+                                    <span>إرسال البلاغ وتشغيل الوكلاء</span>
+                                    <svg class="w-4 h-4 text-baked-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                                </button>
+                            </div>
+
+                            <!-- SCREEN STATE 2: AI AGENTS PROCESSING OVERLAY -->
+                            <div id="mobile-screen-loading" class="hidden p-6 flex-1 flex flex-col items-center justify-center text-center space-y-4">
+                                <div class="relative w-20 h-20 rounded-full border-4 border-sage-300/40 flex items-center justify-center">
+                                    <div class="radar-spinner absolute inset-0 rounded-full border-t-4 border-forest-900"></div>
+                                    <span class="text-2xl">🤖</span>
+                                </div>
+                                <div>
+                                    <div class="font-display font-black text-base text-forest-900">جاري المسح والتحليل الذكي...</div>
+                                    <p id="mob-loading-step" class="text-xs text-olive-800 mt-1">يتحقق الوكلاء الآن من سعة التبريد وحرارة الرياض</p>
+                                </div>
+                                <div class="w-48 h-2 bg-cream-200 rounded-full overflow-hidden">
+                                    <div id="mob-loading-bar" class="h-full bg-baked-500 w-1/4 transition-all duration-300"></div>
+                                </div>
+                            </div>
+
+                            <!-- SCREEN STATE 3: CONFIRMED PICKUP TICKET & ESG MODAL -->
+                            <div id="mobile-screen-ticket" class="hidden p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-3">
+                                <div class="space-y-3">
+                                    <!-- Confirmation Banner -->
+                                    <div id="mob-ticket-banner" class="p-3 rounded-2xl bg-sage-300/45 border border-forest-900/20 flex items-center justify-between">
+                                        <div class="flex items-center gap-2">
+                                            <span class="w-6 h-6 rounded-full bg-forest-900 text-cream-50 flex items-center justify-center text-xs font-bold">✓</span>
+                                            <span class="font-display font-extrabold text-xs text-forest-900">تم تأكيد المطابقة اللوجستية!</span>
+                                        </div>
+                                        <span id="mob-safety-badge" class="px-2 py-0.5 rounded-lg bg-forest-900 text-sage-300 font-mono text-[10px] font-bold">SFDA SAFE</span>
+                                    </div>
+
+                                    <!-- Realistic Pickup Ticket Card -->
+                                    <div class="bg-cream-50 rounded-2xl p-4 border-2 border-dashed border-forest-900/30 shadow-sm space-y-3">
+                                        <div class="flex items-start justify-between gap-2 border-b border-cream-200 pb-2.5">
+                                            <div>
+                                                <div class="text-[10px] font-bold text-olive-800">الجهة المستلمة المعتمدة:</div>
+                                                <div id="mob-ticket-recipient" class="font-display font-black text-sm text-forest-900 mt-0.5">جمعية إطعام الرياض — فرع العليا</div>
+                                            </div>
+                                            <!-- Stylized QR Code -->
+                                            <div class="w-12 h-12 rounded-xl bg-forest-900 p-1.5 flex flex-col items-center justify-center shrink-0">
+                                                <svg viewBox="0 0 24 24" class="w-full h-full fill-cream-50">
+                                                    <path d="M3 3h8v8H3V3zm2 2v4h4V5H5zm8-2h8v8h-8V3zm2 2v4h4V5h-4zM3 13h8v8H3v-8zm2 2v4h4v-4H5zm13-2h3v2h-3v-2zm-3 0h2v5h-2v-5zm3 4h3v4h-3v-4zm-3 2h2v2h-2v-2z"/>
+                                                </svg>
+                                            </div>
+                                        </div>
+
+                                        <div class="grid grid-cols-2 gap-2 text-xs">
+                                            <div class="p-2 rounded-xl bg-cream-100">
+                                                <span class="text-[10px] text-olive-800 block">وصول المركبة (ETA)</span>
+                                                <strong id="mob-ticket-eta" class="font-display font-extrabold text-forest-900">خلال 14 دقيقة</strong>
+                                            </div>
+                                            <div class="p-2 rounded-xl bg-cream-100">
+                                                <span class="text-[10px] text-olive-800 block">رمز التسليم السريع</span>
+                                                <strong id="mob-ticket-code" class="font-mono font-extrabold text-baked-600">#SMD-8492</strong>
+                                            </div>
+                                        </div>
+
+                                        <div id="mob-ticket-vehicle" class="text-[11px] font-semibold text-olive-900 bg-cream-100 px-3 py-2 rounded-xl">
+                                            🚚 مركبة نقل مبردة (4°م) في الطريق إليك
+                                        </div>
+                                    </div>
+
+                                    <!-- Toggleable Inline ESG Certificate Preview -->
+                                    <div id="mob-esg-drawer" class="hidden p-3 rounded-2xl bg-forest-900 text-cream-50 text-xs space-y-1 border border-baked-500">
+                                        <div class="flex justify-between font-mono text-[10px] text-baked-400">
+                                            <span>ESG IMPACT CERTIFICATE</span>
+                                            <span id="mob-esg-id">ESG-99210</span>
+                                        </div>
+                                        <p id="mob-esg-summary" class="text-[11px] leading-relaxed text-sage-200"></p>
+                                    </div>
+                                </div>
+
+                                <!-- Ticket Bottom Actions -->
+                                <div class="grid grid-cols-2 gap-2 pt-1">
+                                    <button type="button" onclick="toggleMobileEsg()" class="py-2.5 px-3 rounded-xl bg-baked-500 hover:bg-baked-400 text-forest-950 font-display font-extrabold text-xs shadow transition">
+                                        عرض شهادة الاستدامة ESG
+                                    </button>
+                                    <button type="button" onclick="resetMobileScreen()" class="py-2.5 px-3 rounded-xl bg-cream-50 hover:bg-white text-forest-900 border border-cream-300 font-display font-bold text-xs transition">
+                                        بلاغ جديد ↺
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Bottom Home Indicator Bar -->
+                            <div class="py-2 bg-cream-100 flex justify-center">
+                                <span class="w-28 h-1 rounded-full bg-forest-900/25"></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p class="text-center text-[11px] text-olive-800 mt-4 max-w-xs">
+                        💡 على الجوال: يمكنك التمرير داخل إطار الهاتف أو تدوير الشاشة لتجربة أفضل. المحاكي يعمل بشكل كامل على الشاشات الصغيرة.
+                    </p>
+
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- LEFT COLUMN: LIVE SYSTEM BACKSTAGE (kawalis)              -->
+                <!-- ========================================================= -->
+                <div class="backstage-wrapper space-y-4 scroll-motion anim-left">
+                <div class="agents-area space-y-4">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <div class="flex items-center gap-2 px-4 py-1.5 rounded-full bg-forest-900 text-sage-300 shadow-sm">
+                            <span class="w-2 h-2 rounded-full bg-baked-400 animate-ping"></span>
+                            <span class="font-display font-extrabold text-xs">2. كواليس النظام وعقل الوكلاء (ما يحدث في الخلفية)</span>
+                        </div>
+                        <span id="backstage-status-badge" class="font-mono text-xs font-bold text-baked-600">
+                            STATUS: MATCHED & VERIFIED
+                        </span>
+                    </div>
+
+                    <!-- CARD 1: STEP-BY-STEP AGENT DECISION PIPELINE -->
+                    <div class="bg-cream-50 rounded-3xl p-4 sm:p-5 border border-cream-300 shadow-md space-y-4">
+                        <div class="flex items-center justify-between border-b border-cream-200 pb-3">
+                            <div>
+                                <h3 class="font-display font-black text-base sm:text-lg text-forest-900">
+                                    مسار تفكير الوكلاء الحي (كيف اتخذ النظام القرار؟)
+                                </h3>
+                                <p class="text-xs text-olive-800">يتعاون 4 وكلاء بالترتيب لمعالجة البلاغ الوارد من التطبيق:</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-xl bg-sage-300/40 text-forest-900 font-mono text-[11px] font-bold">
+                                4 AGENTS
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <!-- Step 1 -->
+                            <div id="pipe-step-1" class="p-3.5 rounded-2xl bg-cream-100 border border-cream-300 flex items-start gap-3 transition-all">
+                                <span id="pipe-badge-1" class="w-7 h-7 rounded-xl bg-forest-900 text-cream-50 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                <div class="text-xs sm:text-sm text-olive-900 leading-relaxed" id="pipe-text-1">
+                                    <strong>وكيل التقييم:</strong> صنّف 45 وجبة بوفيه ساخنة بصلاحية آمنة 110 دقيقة وفق اشتراطات SFDA.
+                                </div>
+                            </div>
+
+                            <!-- Step 2 -->
+                            <div id="pipe-step-2" class="p-3.5 rounded-2xl bg-cream-100 border border-cream-300 flex items-start gap-3 transition-all">
+                                <span id="pipe-badge-2" class="w-7 h-7 rounded-xl bg-forest-900 text-cream-50 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                <div class="text-xs sm:text-sm text-olive-900 leading-relaxed" id="pipe-text-2">
+                                    <strong>وكيل المطابقة:</strong> قارن 3 جهات في الرياض واختار جمعية إطعام الرياض لوجود سعة تبريد متاحة (62%).
+                                </div>
+                            </div>
+
+                            <!-- Step 3 -->
+                            <div id="pipe-step-3" class="p-3.5 rounded-2xl bg-cream-100 border border-cream-300 flex items-start gap-3 transition-all">
+                                <span id="pipe-badge-3" class="w-7 h-7 rounded-xl bg-forest-900 text-cream-50 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                <div class="text-xs sm:text-sm text-olive-900 leading-relaxed" id="pipe-text-3">
+                                    <strong>وكيل اللوجستيات:</strong> تحقق من حرارة الرياض (34°م) وطلب مركبة مبردة تصل خلال 14 دقيقة.
+                                </div>
+                            </div>
+
+                            <!-- Step 4 -->
+                            <div id="pipe-step-4" class="p-3.5 rounded-2xl bg-cream-100 border border-cream-300 flex items-start gap-3 transition-all">
+                                <span id="pipe-badge-4" class="w-7 h-7 rounded-xl bg-forest-900 text-cream-50 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
+                                <div class="text-xs sm:text-sm text-olive-900 leading-relaxed" id="pipe-text-4">
+                                    <strong>وكيل الاستدامة:</strong> وثّق الامتثال لسلامة الغذاء وأصدر شهادة ESG بخفض 103.5 كجم من الكربون.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    </div>
+
+                
+                <div class="bottom-right-area space-y-4">
+<!-- CARD 2: LIVE CANDIDATE COMPARISON TABLE IN RIYADH -->
+                    <div class="bg-cream-50 rounded-3xl p-4 sm:p-5 border border-cream-300 shadow-md space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-display font-black text-base sm:text-lg text-forest-900">
+                                جدول مقارنة الوجهات اللحظي في الرياض
+                            </h3>
+                            <span class="text-[11px] font-bold text-olive-800">لماذا اختار الوكيل هذه الوجهة؟</span>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-right border-collapse text-xs">
+                                <thead>
+                                    <tr class="bg-cream-200 text-forest-900 font-display font-extrabold">
+                                        <th class="p-3 rounded-r-xl">الجهة المرشحة</th>
+                                        <th class="p-3">المسافة</th>
+                                        <th class="p-3">سعة التبريد</th>
+                                        <th class="p-3">درجة الأمان</th>
+                                        <th class="p-3 rounded-l-xl">قرار الوكيل والسبب</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="backstage-comparison-body" class="divide-y divide-cream-200">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- CARD 3: CLEAN STATE SNAPSHOT (STRUCTURED BADGE GRID) -->
+                    <div class="bg-forest-900 text-cream-50 rounded-3xl p-4 sm:p-5 border border-forest-700 shadow-lg space-y-3.5">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="font-display font-extrabold text-base text-cream-50">
+                                    ذاكرة الحالة المشتركة للنظام (Live State Snapshot)
+                                </h3>
+                                <p class="text-[11px] text-sage-300">المتغيرات الحية التي يتشاركها الوكلاء الأربعة لاتخاذ القرار النهائي</p>
+                            </div>
+                            <span class="font-mono text-[10px] px-2.5 py-1 rounded-lg bg-forest-800 text-baked-400 border border-forest-700">
+                                LangGraph State
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+                            <div class="p-3 rounded-2xl bg-forest-800/90 border border-forest-700">
+                                <span class="font-mono text-[10px] text-sage-300 block">status</span>
+                                <strong id="state-val-status" class="font-mono text-xs text-cream-50 mt-1 block">COMPLETED</strong>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-forest-800/90 border border-forest-700">
+                                <span class="font-mono text-[10px] text-sage-300 block">risk_level</span>
+                                <strong id="state-val-risk" class="font-mono text-xs text-baked-400 mt-1 block">MODERATE</strong>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-forest-800/90 border border-forest-700">
+                                <span class="font-mono text-[10px] text-sage-300 block">selected_route</span>
+                                <strong id="state-val-route" class="font-mono text-xs text-sage-200 mt-1 block">COLD_CHARITY</strong>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-forest-800/90 border border-forest-700">
+                                <span class="font-mono text-[10px] text-sage-300 block">co2_saved_kg</span>
+                                <strong id="state-val-co2" class="font-mono text-xs text-cream-50 mt-1 block">103.5 kg</strong>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-forest-800/90 border border-forest-700 col-span-2 sm:col-span-1">
+                                <span class="font-mono text-[10px] text-sage-300 block">esg_verified</span>
+                                <strong id="state-val-esg" class="font-mono text-xs text-sage-300 mt-1 block">TRUE ✓</strong>
+                            </div>
+                        </div>
+                    </div> <!-- /state-card -->
+                </div> <!-- /bottom-right-area -->
+                </div> <!-- /backstage-wrapper -->
+            </div> <!-- /simulator-split -->
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. ARCHITECTURE SECTION (#architecture — أدوار الوكلاء وأدواتهم)      -->
+    <!-- ===================================================================== -->
+    <section id="architecture" class="py-14 sm:py-20 bg-cream-200/80 border-y border-cream-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 scroll-motion anim-up">
+                <div>
+                    <span class="px-4 py-1.5 rounded-full text-xs font-bold bg-cream-50 text-baked-600 border border-cream-300 shadow-sm">
+                        المعمارية التقنية — MULTI-AGENT ARCHITECTURE
+                    </span>
+                    <h2 class="font-display font-black text-3xl sm:text-5xl text-forest-900 mt-4">
+                        أدوار الوكلاء الأربعة وأدواتهم
+                    </h2>
+                </div>
+                <p class="text-sm text-olive-800 max-w-md">
+                    بُنيت المنظومة باستخدام <span class="font-mono font-bold text-forest-900">LangChain, LCEL, LangGraph, Advanced RAG</span> و <span class="font-mono font-bold text-baked-600">LangSmith</span>. انقري على أي وكيل لعرض تفاصيله.
+                </p>
+            </div>
+
+            <!-- Conditional Routing Banner -->
+            <div class="bg-forest-900 text-cream-50 rounded-3xl p-6 mb-8 border border-forest-700 shadow-lg scroll-motion anim-rotate">
+                <div class="flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+                    <div class="px-4 py-2 rounded-xl bg-forest-800 border border-sage-300/30 font-bold">
+                        📥 بلاغ الفائض الغذائي
+                    </div>
+                    <span class="text-sage-300 font-mono">──▶</span>
+                    <div class="px-4 py-2 rounded-xl bg-forest-800 border border-sage-300/30 font-bold">
+                        🔍 فحص الصلاحية والطقس والسعة
+                    </div>
+                    <span class="text-baked-400 font-mono">──▶ [Conditional Edge] ──▶</span>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3.5 py-2 rounded-xl bg-sage-300 text-forest-950 font-extrabold">
+                            مسار A: جمعية خيرية مبردة
+                        </span>
+                        <span class="px-3.5 py-2 rounded-xl bg-baked-500 text-forest-950 font-extrabold">
+                            مسار B: مصنع السماد العضوي
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive 4-Agent Grid & Detail Inspector -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 scroll-motion anim-right">
+                    <button type="button" onclick="inspectAgent(1)" id="arch-card-1" class="arch-card text-right p-5 rounded-3xl bg-cream-50 border-2 border-baked-500 shadow-md transition-all">
+                        <span class="font-mono text-xs font-bold text-baked-600">AGENT 01 // CLASSIFIER</span>
+                        <h3 class="font-display font-extrabold text-lg text-forest-900 mt-1">وكيل التنبؤ والتصنيف</h3>
+                        <p class="text-xs text-olive-800 mt-1.5 leading-relaxed">تحليل البلاغ وتقدير الصلاحية الآمنة عبر قواعد هيئة الغذاء والدواء RAG.</p>
+                    </button>
+
+                    <button type="button" onclick="inspectAgent(2)" id="arch-card-2" class="arch-card text-right p-5 rounded-3xl bg-cream-50/80 border border-cream-300 hover:border-forest-900 transition-all">
+                        <span class="font-mono text-xs font-bold text-sage-500">AGENT 02 // MATCHER</span>
+                        <h3 class="font-display font-extrabold text-lg text-forest-900 mt-1">وكيل المطابقة المكانية</h3>
+                        <p class="text-xs text-olive-800 mt-1.5 leading-relaxed">حساب المسافات الجغرافية وفحص سعة ثلاجات الجمعيات ومصانع التدوير.</p>
+                    </button>
+
+                    <button type="button" onclick="inspectAgent(3)" id="arch-card-3" class="arch-card text-right p-5 rounded-3xl bg-cream-50/80 border border-cream-300 hover:border-forest-900 transition-all">
+                        <span class="font-mono text-xs font-bold text-sage-500">AGENT 03 // LOGISTICS</span>
+                        <h3 class="font-display font-extrabold text-lg text-forest-900 mt-1">وكيل التفاوض اللوجستي</h3>
+                        <p class="text-xs text-olive-800 mt-1.5 leading-relaxed">ربط الطقس اللحظي وحركة المرور لاتخاذ قرار التوجيه الشرطي.</p>
+                    </button>
+
+                    <button type="button" onclick="inspectAgent(4)" id="arch-card-4" class="arch-card text-right p-5 rounded-3xl bg-cream-50/80 border border-cream-300 hover:border-forest-900 transition-all">
+                        <span class="font-mono text-xs font-bold text-sage-500">AGENT 04 // COMPLIANCE</span>
+                        <h3 class="font-display font-extrabold text-lg text-forest-900 mt-1">وكيل الامتثال والاستدامة</h3>
+                        <p class="text-xs text-olive-800 mt-1.5 leading-relaxed">تدقيق مسار القرار في LangSmith وإصدار شهادات ESG الفورية.</p>
+                    </button>
+                </div>
+
+                <!-- Inspector Output Box -->
+                <div id="arch-inspector-box" class="lg:col-span-6 bg-cream-50 rounded-3xl p-6 sm:p-8 border border-cream-300 shadow-lg scroll-motion anim-left"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. ROADMAP & METHODOLOGY (#roadmap — المحطات والمنهج - SINGLE CLEAN)   -->
+    <!-- ===================================================================== -->
+    
+    <!-- ===================================================================== -->
+    <!-- NEW: EXPECTED IMPACT SECTION                                          -->
+    <!-- ===================================================================== -->
+    <section id="impact" class="py-14 sm:py-20 bg-cream-100 border-t border-cream-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10 scroll-motion anim-up">
+                <span class="px-4 py-1.5 rounded-full text-xs font-bold bg-forest-900 text-sage-300 shadow-sm">
+                    الأثر المتوقع — NATIONAL IMPACT
+                </span>
+                <h2 class="font-display font-black text-3xl sm:text-5xl text-forest-900 mt-4">
+                    حجم التحدي والأثر الذي يمكن أن يحققه «سَمَاد»
+                </h2>
+                <p class="text-sm sm:text-base text-olive-800 mt-3 leading-relaxed">
+                    أرقام مستندة إلى تقارير الهيئة العامة للأمن الغذائي والهيئة العامة للإحصاء حول هدر الفائض الغذائي في المملكة.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="scroll-motion anim-up tilt-card bg-cream-50 rounded-3xl p-6 border border-cream-300 text-center">
+                    <div class="text-4xl mb-2">📉</div>
+                    <div class="font-display font-black text-3xl text-forest-900">15.8%</div>
+                    <p class="text-xs text-olive-800 mt-2">مؤشر الهدر الغذائي 2025<br>(انخفض من 18.9% عام 2019)</p>
+                </div>
+                <div class="scroll-motion anim-up tilt-card bg-cream-50 rounded-3xl p-6 border border-cream-300 text-center">
+                    <div class="text-4xl mb-2">⚖️</div>
+                    <div class="font-display font-black text-3xl text-forest-900">~4M</div>
+                    <p class="text-xs text-olive-800 mt-2">طن تقديرات الهدر السنوي<br>(قيمة اقتصادية +40 مليار ريال)</p>
+                </div>
+                <div class="scroll-motion anim-up tilt-card bg-cream-50 rounded-3xl p-6 border border-cream-300 text-center">
+                    <div class="text-4xl mb-2">👤</div>
+                    <div class="font-display font-black text-3xl text-forest-900">155</div>
+                    <p class="text-xs text-olive-800 mt-2">كجم متوسط الفقد والهدر للفرد سنويًا<br>(67.2 فقد + 87.8 هدر)</p>
+                </div>
+                <div class="scroll-motion anim-up tilt-card bg-forest-900 text-cream-50 rounded-3xl p-6 border border-forest-700 text-center">
+                    <div class="text-4xl mb-2">🎯</div>
+                    <div class="font-display font-black text-3xl text-baked-400">+18%</div>
+                    <p class="text-xs text-sage-200 mt-2">هدف خفض إضافي يمكن تحقيقه عبر مطابقة لحظية للفائض الصالح</p>
+                </div>
+            </div>
+
+            <p class="text-center text-xs text-olive-800 mt-8 max-w-2xl mx-auto">
+                المصادر: الهيئة العامة للأمن الغذائي (GFSA)، الهيئة العامة للإحصاء (GASTAT) — تقارير 2025. الأرقام تعكس التقدم الوطني، و«سَمَاد» يستهدف الجزء القابل للإنقاذ من الفائض في سلاسل الإمداد (فنادق، مخابز، أسواق).
+            </p>
+        </div>
+    </section>
+
+<section id="roadmap" class="py-14 sm:py-20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16 scroll-motion anim-up">
+                <span class="px-4 py-1.5 rounded-full text-xs font-bold bg-cream-50 text-baked-600 border border-cream-300 shadow-sm">
+                    المحطات والمنهج — EXECUTION ROADMAP & METHODOLOGY
+                </span>
+                <h2 class="font-display font-black text-3xl sm:text-5xl text-forest-900 mt-4">
+                    خارطة التنفيذ العملية وربط أهداف المشروع
+                </h2>
+                <p class="text-sm sm:text-base text-olive-800 mt-3">
+                    أربع محطات منهجية مترابطة تحوّل تحليل نظم المعلومات إلى منظومة وكلاء ذكية قابلة للتطبيق الفعلي.
+                </p>
+            </div>
+
+            <!-- Single Clean Alternating Timeline -->
+            <div class="relative">
+                <div class="hidden md:block absolute right-1/2 translate-x-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-sage-400 via-baked-500 to-forest-900 rounded-full"></div>
+
+                <div class="space-y-12">
+                    <!-- Milestone 01 -->
+                    <div class="relative flex flex-col md:flex-row items-center justify-between gap-6 scroll-motion anim-right">
+                        <div class="tilt-card md:w-5/12 bg-cream-50 p-6 rounded-3xl border border-cream-300 shadow-md text-right">
+                            <span class="font-mono text-xs font-bold text-baked-600">MILESTONE 01 // IS ANALYSIS & DATA MODELING</span>
+                            <h3 class="font-display font-extrabold text-lg text-forest-900 mt-1">تشخيص الفجوة ونمذجة البيانات</h3>
+                            <p class="text-xs sm:text-sm text-olive-800 mt-2 leading-relaxed">
+                                تحليل دورة حياة الفائض الغذائي في الرياض وفق منهجية نظم المعلومات، وبناء قاعدة بيانات مهيكلة (SQL/JSON) تربط الفنادق والمخابز والجمعيات الخيرية ومصانع التدوير العضوي.
+                            </p>
+                        </div>
+
+                        <div class="z-10 px-5 py-2.5 rounded-full bg-forest-900 text-cream-50 font-display font-black text-sm shadow-lg border-4 border-cream-100">
+                            المحطة 01
+                        </div>
+
+                        <div class="hidden md:block md:w-5/12"></div>
+                    </div>
+
+                    <!-- Milestone 02 -->
+                    <div class="relative flex flex-col md:flex-row items-center justify-between gap-6 scroll-motion anim-left">
+                        <div class="hidden md:block md:w-5/12"></div>
+
+                        <div class="z-10 px-5 py-2.5 rounded-full bg-baked-500 text-forest-950 font-display font-black text-sm shadow-lg border-4 border-cream-100">
+                            المحطة 02
+                        </div>
+
+                        <div class="tilt-card md:w-5/12 bg-cream-50 p-6 rounded-3xl border border-cream-300 shadow-md text-right">
+                            <span class="font-mono text-xs font-bold text-baked-600">MILESTONE 02 // LANGCHAIN, LCEL & ADVANCED RAG</span>
+                            <h3 class="font-display font-extrabold text-lg text-forest-900 mt-1">بناء سلاسل المعرفة والاسترجاع</h3>
+                            <p class="text-xs sm:text-sm text-olive-800 mt-2 leading-relaxed">
+                                هيكلة اشتراطات سلامة الغذاء الصادرة عن هيئة الغذاء والدواء (SFDA) وضوابط التخزين والتبريد داخل نظام استرجاع دلالي متقدم (<code class="font-mono text-xs font-bold text-forest-900">Advanced RAG</code>) عبر <code class="font-mono text-xs font-bold text-baked-600">LCEL</code>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Milestone 03 -->
+                    <div class="relative flex flex-col md:flex-row items-center justify-between gap-6 scroll-motion anim-right">
+                        <div class="tilt-card md:w-5/12 bg-cream-50 p-6 rounded-3xl border border-cream-300 shadow-md text-right">
+                            <span class="font-mono text-xs font-bold text-baked-600">MILESTONE 03 // LANGGRAPH MULTI-AGENT ORCHESTRATION</span>
+                            <h3 class="font-display font-extrabold text-lg text-forest-900 mt-1">هندسة القرار متعدد الخطوات</h3>
+                            <p class="text-xs sm:text-sm text-olive-800 mt-2 leading-relaxed">
+                                ربط الوكلاء الأربعة عبر <code class="font-mono text-xs font-bold text-forest-900">LangGraph</code> بذاكرة حالة مشتركة ومسارات شرطية (<code class="font-mono text-xs font-bold text-baked-600">Conditional Edges</code>) تبدّل المسار تلقائياً بين الإطعام الخيري والتدوير العضوي حسب الحرارة والصلاحية.
+                            </p>
+                        </div>
+
+                        <div class="z-10 px-5 py-2.5 rounded-full bg-forest-900 text-cream-50 font-display font-black text-sm shadow-lg border-4 border-cream-100">
+                            المحطة 03
+                        </div>
+
+                        <div class="hidden md:block md:w-5/12"></div>
+                    </div>
+
+                    <!-- Milestone 04 -->
+                    <div class="relative flex flex-col md:flex-row items-center justify-between gap-6 scroll-motion anim-left">
+                        <div class="hidden md:block md:w-5/12"></div>
+
+                        <div class="z-10 px-5 py-2.5 rounded-full bg-baked-500 text-forest-950 font-display font-black text-sm shadow-lg border-4 border-cream-100">
+                            المحطة 04
+                        </div>
+
+                        <div class="tilt-card md:w-5/12 bg-cream-50 p-6 rounded-3xl border border-cream-300 shadow-md text-right">
+                            <span class="font-mono text-xs font-bold text-baked-600">MILESTONE 04 // LANGSMITH GOVERNANCE & ESG IMPACT</span>
+                            <h3 class="font-display font-extrabold text-lg text-forest-900 mt-1">التتبع، الحوكمة، وقياس الأثر</h3>
+                            <p class="text-xs sm:text-sm text-olive-800 mt-2 leading-relaxed">
+                                مراقبة كل خطوة قرار عبر <code class="font-mono text-xs font-bold text-forest-900">LangSmith</code> لمنع أي توجيه غير آمن، وإصدار شهادات الأثر البيئي والاستدامة (<code class="font-mono text-xs font-bold text-baked-600">ESG Certificates</code>) للمنشآت المانحة.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. CLEAN SINGLE FOOTER                                                -->
+    <!-- ===================================================================== -->
+    <footer class="bg-forest-900 text-cream-50 border-t border-forest-800 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-right">
+            <div>
+                <div class="font-display font-black text-xl text-cream-50">
+                    سَمَاد | SAMAD — منظومة وكلاء الذكاء الاصطناعي لإدارة الفائض الغذائي
+                </div>
+                <p class="text-xs sm:text-sm text-sage-200 mt-1.5">
+                    <strong class="text-cream-50">نوره عايض الشهراني</strong> — أخصائية نظم معلومات ومبتكرة مشروع «سَمَاد» © 2026
+                </p>
+            </div>
+
+            <a href="https://www.linkedin.com/in/noura-alshahrani1" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-sage-300 hover:bg-sage-200 text-forest-950 text-xs sm:text-sm font-display font-extrabold shadow-lg hover:-translate-y-0.5 transition-all">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+                </svg>
+                <span>نوره عايض الشهراني | LinkedIn</span>
+            </a>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- INTERACTIVE ENGINE (SCROLL MOTION, TILT, TABS, SIMULATOR, ARCHITECT)  -->
+    <!-- ===================================================================== -->
+    <script>
+        // 1. Smooth Navigation & Scroll Spy
+        function scrollToSection(id) {
+            const target = document.getElementById(id);
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                setActiveNav(id);
+                // Bounce the clicked nav button
+                document.querySelectorAll('.nav-link, .mob-link').forEach(btn => {
+                    if (btn.dataset.nav === id) bounceElement(btn);
+                });
+            }
+        }
+
+        function setActiveNav(activeId) {
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                if (btn.dataset.nav === activeId) {
+                    btn.className = 'nav-link px-4 py-2 rounded-xl text-sm font-bold bg-forest-900 text-cream-50 shadow-sm transition';
+                } else {
+                    btn.className = 'nav-link px-4 py-2 rounded-xl text-sm font-semibold text-olive-800 hover:text-forest-900 transition';
+                }
+            });
+            document.querySelectorAll('.mob-link').forEach(btn => {
+                if (btn.dataset.nav === activeId) {
+                    btn.className = 'mob-link px-3.5 py-1.5 rounded-xl text-xs font-bold bg-forest-900 text-cream-50 whitespace-nowrap';
+                } else {
+                    btn.className = 'mob-link px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cream-200 text-olive-900 whitespace-nowrap';
+                }
+            });
+        }
+
+        const trackedSections = ['hero', 'story', 'simulator', 'architecture', 'impact', 'roadmap'];
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = maxScroll > 0 ? Math.min((scrollTop / maxScroll) * 100, 100) : 0;
+            const bar = document.getElementById('scroll-progress-bar');
+            if (bar) bar.style.width = pct + '%';
+
+            let current = 'hero';
+            for (const secId of trackedSections) {
+                const el = document.getElementById(secId);
+                if (el && el.getBoundingClientRect().top <= 200) {
+                    current = secId;
+                }
+            }
+            setActiveNav(current);
+        }, { passive: true });
+
+        // 2. Choreographed Scroll Entrance, Exit & Rotation Observer
+        document.documentElement.classList.add('motion-armed');
+        const motionObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                } else {
+                    // Subtle exit reset only when scrolled well away from viewport
+                    const rect = entry.boundingClientRect;
+                    if (rect.top > window.innerHeight * 0.92 || rect.bottom < 0) {
+                        entry.target.classList.remove('in-view');
+                    }
+                }
+            });
+        }, { threshold: 0.08 });
+
+        document.querySelectorAll('.scroll-motion').forEach(el => motionObserver.observe(el));
+
+        // 3. Interactive 3D Tilt on Cards
+        document.querySelectorAll('.tilt-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width - 0.5;
+                const y = (e.clientY - rect.top) / rect.height - 0.5;
+                card.style.transform = `perspective(1000px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg) translateY(-4px)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+            });
+        });
+
+        // 4. Animated KPI Counters
+        function startCounters() {
+            document.querySelectorAll('.kpi-counter').forEach((counter, index) => {
+                const target = parseFloat(counter.dataset.target);
+                const decimals = parseInt(counter.dataset.decimals) || 0;
+                const duration = 600 + (index * 80); // very fast, almost blink of an eye
+                const delay = index * 40;
+                counter.textContent = (0).toFixed(decimals);
+                counter.classList.add('counting');
+
+                setTimeout(() => {
+                    const start = performance.now();
+                    function tick(now) {
+                        const p = Math.min((now - start) / duration, 1);
+                        const ease = 1 - Math.pow(1 - p, 3);
+                        const value = target * ease;
+                        counter.textContent = value.toFixed(decimals);
+                        if (p < 1) {
+                            requestAnimationFrame(tick);
+                        } else {
+                            counter.textContent = target.toFixed(decimals);
+                            counter.classList.remove('counting');
+                            // final pop
+                            counter.style.transform = 'scale(1.18)';
+                            setTimeout(() => {
+                                counter.style.transition = 'transform 0.4s ease';
+                                counter.style.transform = 'scale(1)';
+                            }, 80);
+                        }
+                    }
+                    requestAnimationFrame(tick);
+                }, delay);
+            });
+        }
+
+        // 5. Story Folder Tabs Switching
+        
+        function bounceElement(el) {
+            if (!el) return;
+            el.classList.remove('click-bounce');
+            void el.offsetWidth; // reflow
+            el.classList.add('click-bounce');
+            setTimeout(() => el.classList.remove('click-bounce'), 500);
+        }
+
+function switchStoryFile(key) {
+            document.querySelectorAll('.story-pane').forEach(p => {
+                p.classList.add('hidden');
+                p.classList.remove('grid');
+            });
+            const targetPane = document.getElementById('story-file-' + key);
+            if (targetPane) {
+                targetPane.classList.remove('hidden');
+                targetPane.classList.add('grid');
+            }
+            // Update tab button styles
+            const tabs = ['why', 'problem', 'solution'];
+            tabs.forEach(t => {
+                const btn = document.getElementById('tab-btn-' + t);
+                if (!btn) return;
+                if (t === key) {
+                    btn.className = 'text-right p-4 sm:p-5 rounded-t-2xl bg-forest-900 text-cream-50 border-t-2 border-x border-baked-500 shadow-lg transition-all relative z-20';
+                    bounceElement(btn);
+                } else {
+                    btn.className = 'text-right p-4 sm:p-5 rounded-t-2xl bg-cream-50 text-olive-800 hover:bg-white border-t border-x border-cream-300 transition-all relative z-10';
+                }
+            });
+            if (targetPane) bounceElement(targetPane);
+        }
+
+// 6. Realistic Split-Screen Mobile App & Backstage Simulator
+        const partnerNamesByDistrict = {
+            'العليا': 'فندق الفيصلية • حي العليا',
+            'النخيل': 'مخابز الحطب الحرفية • حي النخيل',
+            'الملز': 'أسواق التمور والخضار • حي الملز',
+            'الملقا': 'قاعة وفندق الملقا • حي الملقا'
+        };
+
+        function syncPartnerBadge() {
+            const dist = document.getElementById('mob-district').value;
+            document.getElementById('app-partner-badge').textContent = partnerNamesByDistrict[dist] || `منشأة شريكة • حي ${dist}`;
+        }
+
+        function updateMobileTemp(val) {
+            document.getElementById('mob-temp-val').textContent = val + '°م';
+            document.getElementById('app-live-weather').textContent = val + '°م';
+        }
+
+        function selectMobilePreset(preset) {
+            // Reset preset button styles
+            document.querySelectorAll('.mob-preset-btn').forEach(btn => {
+                btn.className = 'mob-preset-btn p-2 rounded-xl bg-cream-50 text-olive-900 border border-cream-300 text-[10px] font-bold text-center hover:border-forest-900 transition';
+            });
+            const activeBtn = document.getElementById('mob-preset-' + preset);
+            if (activeBtn) {
+                activeBtn.className = 'mob-preset-btn p-2 rounded-xl bg-forest-900 text-cream-50 text-[10px] font-bold text-center shadow-sm transition';
+                bounceElement(activeBtn);
+            }
+
+            const dist = document.getElementById('mob-district');
+            const food = document.getElementById('mob-food-type');
+            const qty = document.getElementById('mob-qty');
+            const temp = document.getElementById('mob-temp');
+            const shelf = document.getElementById('mob-shelf');
+
+            if (preset === 'olaya') {
+                dist.value = 'العليا';
+                food.value = 'وجبات بوفيه ساخنة';
+                qty.value = 45;
+                temp.value = 34;
+                shelf.value = 110;
+            } else if (preset === 'nakheel') {
+                dist.value = 'النخيل';
+                food.value = 'مخبوزات ومعجنات طازجة';
+                qty.value = 60;
+                temp.value = 27;
+                shelf.value = 180;
+            } else if (preset === 'malaz') {
+                dist.value = 'الملز';
+                food.value = 'خضار وفواكه وتمور';
+                qty.value = 120;
+                temp.value = 44;
+                shelf.value = 50;
+            } else if (preset === 'full') {
+                dist.value = 'الملقا';
+                food.value = 'وجبات بوفيه ساخنة';
+                qty.value = 80;
+                temp.value = 36;
+                shelf.value = 90;
+            }
+
+            syncPartnerBadge();
+            document.getElementById('mob-qty-val').textContent = qty.value + ' وجبة / كجم';
+            updateMobileTemp(temp.value);
+            document.getElementById('mob-shelf-val').textContent = shelf.value + ' د';
+
+            // Reset to form screen if currently on ticket so user sees updated inputs, then run
+            dispatchMobileSurplus();
+        }
+
+        function resetMobileScreen() {
+            document.getElementById('mobile-screen-ticket').classList.add('hidden');
+            document.getElementById('mobile-screen-loading').classList.add('hidden');
+            document.getElementById('mobile-screen-form').classList.remove('hidden');
+            document.getElementById('mob-esg-drawer').classList.add('hidden');
+            document.getElementById('backstage-status-badge').textContent = 'STATUS: READY FOR INPUT';
+        }
+
+        function toggleMobileEsg() {
+            document.getElementById('mob-esg-drawer').classList.toggle('hidden');
+        }
+
+        function highlightPipelineStep(stepNum) {
+            for (let i = 1; i <= 4; i++) {
+                const box = document.getElementById('pipe-step-' + i);
+                const badge = document.getElementById('pipe-badge-' + i);
+                if (i === stepNum) {
+                    box.className = 'p-3.5 rounded-2xl bg-sage-300/35 border-2 border-forest-900 flex items-start gap-3 transition-all shadow-sm pipeline-active';
+                    badge.className = 'w-7 h-7 rounded-xl bg-baked-500 text-forest-950 font-mono text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5 node-running';
+                    bounceElement(box);
+                } else if (i < stepNum) {
+                    box.className = 'p-3.5 rounded-2xl bg-cream-100 border border-forest-900/30 flex items-start gap-3 transition-all';
+                    badge.className = 'w-7 h-7 rounded-xl bg-forest-900 text-sage-300 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5';
+                } else {
+                    box.className = 'p-3.5 rounded-2xl bg-cream-100/60 border border-cream-300 flex items-start gap-3 opacity-60 transition-all';
+                    badge.className = 'w-7 h-7 rounded-xl bg-cream-300 text-olive-800 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5';
+                }
+            }
+        }
+
+        function dispatchMobileSurplus() {
+            const district = document.getElementById('mob-district').value;
+            const foodType = document.getElementById('mob-food-type').value;
+            const qty = parseInt(document.getElementById('mob-qty').value);
+            const temp = parseInt(document.getElementById('mob-temp').value);
+            const shelf = parseInt(document.getElementById('mob-shelf').value);
+
+            const formScreen = document.getElementById('mobile-screen-form');
+            const loadScreen = document.getElementById('mobile-screen-loading');
+            const ticketScreen = document.getElementById('mobile-screen-ticket');
+            const loadBar = document.getElementById('mob-loading-bar');
+            const loadStep = document.getElementById('mob-loading-step');
+
+            // Switch mobile screen to loading state
+            formScreen.classList.add('hidden');
+            ticketScreen.classList.add('hidden');
+            loadScreen.classList.remove('hidden');
+            document.getElementById('mob-esg-drawer').classList.add('hidden');
+            document.getElementById('backstage-status-badge').textContent = 'STATUS: AGENTS RUNNING...';
+
+            // Update State Snapshot to Running
+            document.getElementById('state-val-status').textContent = 'ANALYZING...';
+            document.getElementById('state-val-esg').textContent = 'PENDING';
+
+            // Step 1: Classifier Agent
+            highlightPipelineStep(1);
+            loadBar.style.width = '25%';
+            loadStep.textContent = '1/4 وكيل التقييم يراجع اشتراطات صلاحية الغذاء...';
+            document.getElementById('pipe-text-1').innerHTML = `<strong>1. وكيل التقييم:</strong> صنّف ${qty} وحدة (${foodType}) بصلاحية ${shelf} دقيقة وفق معايير SFDA.`;
+
+            const isFullCapacity = district === 'الملقا';
+            const isCompostRoute = !isFullCapacity && (temp >= 39 || shelf <= 60);
+            const co2Saved = (qty * 2.3).toFixed(1);
+            const etaMins = isCompostRoute ? 19 : (district === 'العليا' ? 14 : 12);
+            const ticketCode = '#SMD-' + Math.floor(1000 + Math.random() * 9000);
+            const esgCode = 'ESG-' + Math.floor(10000 + Math.random() * 90000);
+
+            setTimeout(() => {
+                // Step 2: Matcher Agent
+                highlightPipelineStep(2);
+                loadBar.style.width = '55%';
+                loadStep.textContent = '2/4 وكيل المطابقة يقارن وجهات الرياض وسعة التبريد...';
+
+                const chosenEntity = (isCompostRoute || isFullCapacity)
+                    ? 'مصنع الخرج للأسمدة العضوية والأعلاف'
+                    : `جمعية إطعام الرياض — فرع ${district}`;
+
+                document.getElementById('pipe-text-2').innerHTML = (isCompostRoute || isFullCapacity)
+                    ? `<strong>2. وكيل المطابقة:</strong> قارن 3 جهات واستبعد الجمعيات (${isFullCapacity ? 'سعة ممتلئة' : 'خطر الحرارة/الصلاحية'})، واختار <strong>${chosenEntity}</strong>.`
+                    : `<strong>2. وكيل المطابقة:</strong> قارن 3 جهات في الرياض واختار <strong>${chosenEntity}</strong> لوجود سعة تبريد متاحة.`;
+
+                // Update Comparison Table in Backstage
+                const tbody = document.getElementById('backstage-comparison-body');
+                if (isFullCapacity) {
+                    tbody.innerHTML = `
+                        <tr class="text-olive-800">
+                            <td class="p-3">جمعية إطعام الرياض (${district})</td>
+                            <td class="p-3 font-mono">4.1 كم</td>
+                            <td class="p-3 font-mono text-baked-600">ممتلئ (100%)</td>
+                            <td class="p-3 font-mono">99%</td>
+                            <td class="p-3"><span class="px-2 py-0.5 rounded-lg bg-cream-200 text-olive-800 text-[11px]">مستبعد (سعة ممتلئة)</span></td>
+                        </tr>
+                        <tr class="text-olive-800">
+                            <td class="p-3">بنك الطعام السعودي (الشمال)</td>
+                            <td class="p-3 font-mono">11.2 كم</td>
+                            <td class="p-3 font-mono text-baked-600">ممتلئ (97%)</td>
+                            <td class="p-3 font-mono">94%</td>
+                            <td class="p-3"><span class="px-2 py-0.5 rounded-lg bg-cream-200 text-olive-800 text-[11px]">مستبعد (سعة + مسافة)</span></td>
+                        </tr>
+                        <tr class="bg-baked-500/20 font-bold text-forest-900">
+                            <td class="p-3 rounded-r-xl">مصنع الخرج للأسمدة العضوية</td>
+                            <td class="p-3 font-mono">18.5 كم</td>
+                            <td class="p-3 font-mono text-forest-900">متاح (42%)</td>
+                            <td class="p-3 font-mono">100%</td>
+                            <td class="p-3 rounded-l-xl"><span class="px-2 py-0.5 rounded-lg bg-baked-500 text-forest-950 text-[11px]">مختار ✓ (تحويل للتدوير بسبب امتلاء الثلاجات)</span></td>
+                        </tr>
+                    `;
+                } else if (!isCompostRoute) {
+                    tbody.innerHTML = `
+                        <tr class="bg-sage-300/30 font-bold text-forest-900">
+                            <td class="p-3 rounded-r-xl">جمعية إطعام الرياض (${district})</td>
+                            <td class="p-3 font-mono">3.2 كم</td>
+                            <td class="p-3 font-mono text-forest-900">متاح (62%)</td>
+                            <td class="p-3 font-mono">99%</td>
+                            <td class="p-3 rounded-l-xl"><span class="px-2 py-0.5 rounded-lg bg-forest-900 text-sage-300 text-[11px]">مختار ✓ (أقرب سعة مبردة)</span></td>
+                        </tr>
+                        <tr class="text-olive-800">
+                            <td class="p-3">بنك الطعام السعودي (الشمال)</td>
+                            <td class="p-3 font-mono">9.5 كم</td>
+                            <td class="p-3 font-mono text-baked-600">ممتلئ (98%)</td>
+                            <td class="p-3 font-mono">94%</td>
+                            <td class="p-3"><span class="px-2 py-0.5 rounded-lg bg-cream-200 text-olive-800 text-[11px]">مستبعد (ثلاجات ممتلئة)</span></td>
+                        </tr>
+                        <tr class="text-olive-800">
+                            <td class="p-3">مصنع تدوير الخرج العضوي</td>
+                            <td class="p-3 font-mono">24.0 كم</td>
+                            <td class="p-3 font-mono">متاح (40%)</td>
+                            <td class="p-3 font-mono">100%</td>
+                            <td class="p-3"><span class="px-2 py-0.5 rounded-lg bg-cream-200 text-olive-800 text-[11px]">مستبعد (الطعام صالح للإطعام)</span></td>
+                        </tr>
+                    `;
+                } else {
+                    tbody.innerHTML = `
+                        <tr class="text-olive-800">
+                            <td class="p-3">جمعية إطعام الرياض (${district})</td>
+                            <td class="p-3 font-mono">3.2 كم</td>
+                            <td class="p-3 font-mono">متاح (62%)</td>
+                            <td class="p-3 font-mono text-baked-600">خطر تلف</td>
+                            <td class="p-3"><span class="px-2 py-0.5 rounded-lg bg-cream-200 text-olive-800 text-[11px]">مستبعد (حرارة ${temp}°م / صلاحية حرجة)</span></td>
+                        </tr>
+                        <tr class="text-olive-800">
+                            <td class="p-3">بنك الطعام السعودي (الشمال)</td>
+                            <td class="p-3 font-mono">9.5 كم</td>
+                            <td class="p-3 font-mono text-baked-600">ممتلئ (98%)</td>
+                            <td class="p-3 font-mono text-baked-600">خطر تلف</td>
+                            <td class="p-3"><span class="px-2 py-0.5 rounded-lg bg-cream-200 text-olive-800 text-[11px]">مستبعد (المسافة + السعة)</span></td>
+                        </tr>
+                        <tr class="bg-baked-500/20 font-bold text-forest-900">
+                            <td class="p-3 rounded-r-xl">مصنع الخرج للأسمدة العضوية</td>
+                            <td class="p-3 font-mono">14.8 كم</td>
+                            <td class="p-3 font-mono text-forest-900">متاح (35%)</td>
+                            <td class="p-3 font-mono">100%</td>
+                            <td class="p-3 rounded-l-xl"><span class="px-2 py-0.5 rounded-lg bg-baked-500 text-forest-950 text-[11px]">مختار ✓ (تحويل آمن لسماد عضوي)</span></td>
+                        </tr>
+                    `;
+                }
+
+                setTimeout(() => {
+                    // Step 3: Logistics Agent
+                    highlightPipelineStep(3);
+                    loadBar.style.width = '82%';
+                    loadStep.textContent = '3/4 وكيل اللوجستيات يحجز المركبة المناسبة...';
+
+                    const vehicleDesc = isCompostRoute
+                        ? `شاحنة تدوير عضوي مباشرة تصل خلال ${etaMins} دقيقة`
+                        : `مركبة نقل مبردة (4°م) تصل خلال ${etaMins} دقيقة`;
+
+                    document.getElementById('pipe-text-3').innerHTML = `<strong>3. وكيل اللوجستيات:</strong> رصد حرارة الرياض (${temp}°م) وطلب ${vehicleDesc}.`;
+
+                    setTimeout(() => {
+                        // Step 4: Sustainability & Compliance Agent
+                        highlightPipelineStep(4);
+                        loadBar.style.width = '100%';
+                        document.getElementById('pipe-text-4').innerHTML = `<strong>4. وكيل الاستدامة:</strong> وثّق الامتثال لـ SFDA وأصدر شهادة ${esgCode} بخفض ${co2Saved} كجم كربون.`;
+
+                        // Set all steps to completed clean state
+                        setTimeout(() => {
+                            highlightPipelineStep(5);
+                            document.getElementById('backstage-status-badge').textContent = 'STATUS: MATCHED & VERIFIED ✓';
+
+                            // Update State Snapshot Badges
+                            document.getElementById('state-val-status').textContent = 'COMPLETED';
+                            document.getElementById('state-val-risk').textContent = isCompostRoute ? 'HIGH_HEAT' : (temp >= 32 ? 'MODERATE' : 'LOW_SAFE');
+                            document.getElementById('state-val-route').textContent = isCompostRoute ? 'BIO_COMPOST' : 'COLD_CHARITY';
+                            document.getElementById('state-val-co2').textContent = `${co2Saved} kg`;
+                            document.getElementById('state-val-esg').textContent = 'TRUE ✓';
+
+                            // Populate Mobile Pickup Ticket Screen
+                            document.getElementById('mob-ticket-recipient').textContent = chosenEntity;
+                            document.getElementById('mob-ticket-eta').textContent = `خلال ${etaMins} دقيقة`;
+                            document.getElementById('mob-ticket-code').textContent = ticketCode;
+                            document.getElementById('mob-ticket-vehicle').textContent = (isCompostRoute ? '♻️ ' : '🚚 ') + vehicleDesc;
+                            document.getElementById('mob-safety-badge').textContent = isCompostRoute ? 'BIO-RECYCLE' : 'SFDA SAFE';
+                            document.getElementById('mob-esg-id').textContent = esgCode;
+                            document.getElementById('mob-esg-summary').textContent = `تم توثيق إنقاذ ${qty} وحدة (${foodType}) من حي ${district} وتحويلها إلى ${chosenEntity}، مما ساهم في خفض ${co2Saved} كجم من انبعاثات CO2.`;
+
+                            // Show Ticket Screen on Smartphone
+                            loadScreen.classList.add('hidden');
+                            ticketScreen.classList.remove('hidden');
+                        }, 300);
+                    }, 420);
+                }, 420);
+            }, 380);
+        }
+
+        // 7. Architecture Interactive Inspector
+        const agentsRegistry = {
+            1: {
+                badge: 'AGENT 01 // CLASSIFIER & SHELF-LIFE',
+                title: 'وكيل التنبؤ والتصنيف (Classifier & Shelf-Life Agent)',
+                role: 'يستقبل البلاغات النصية أو المصورة من المنشآت الغذائية، ويستخرج نوع الطعام، الكمية، وفترة الصلاحية الآمنة بالرجوع إلى قاعدة معرفة هيئة الغذاء والدواء (SFDA Advanced RAG).',
+                tools: ['Vision & Text Parser', 'SFDA Shelf-Life Rules RAG'],
+                routing: 'يمرّر بيانات الشحنة والصلاحية إلى وكيل المطابقة المكانية عبر SamadAgentState.'
+            },
+            2: {
+                badge: 'AGENT 02 // DYNAMIC SPATIAL MATCHER',
+                title: 'وكيل المطابقة المكانية (Dynamic Matching Agent)',
+                role: 'يحسب المسافات الجغرافية في أحياء الرياض ويستعلم لحظياً من قاعدة بيانات سعة ثلاجات الجمعيات الخيرية ومصانع الأسمدة العضوية لإيجاد أفضل وجهة متاحة.',
+                tools: ['Geospatial Distance Tool', 'Shelters & Recycling Capacity SQL DB'],
+                routing: 'يرسل قائمة الوجهات المتاحة ونسب إشغال الثلاجات إلى وكيل التفاوض اللوجستي.'
+            },
+            3: {
+                badge: 'AGENT 03 // LOGISTICS & RISK ORCHESTRATOR',
+                title: 'وكيل التفاوض اللوجستي (Logistics & Risk Orchestrator)',
+                role: 'يدمج بيانات الطقس والحرارة اللحظية وحركة المرور في الرياض لاتخاذ قرار التوجيه الشرطي (Conditional Edge): إطعام خيري بمركبة مبردة أم تحويل فوري لمصنع السماد العضوي.',
+                tools: ['Live Weather/Heat API', 'Traffic Routing Tool', 'Conditional Loop Edge'],
+                routing: 'يُقفل المسار اللوجستي والمركبة المناسبة ويسلّم السجل لوكيل الامتثال.'
+            },
+            4: {
+                badge: 'AGENT 04 // COMPLIANCE & ESG AUDITOR',
+                title: 'وكيل الامتثال والاستدامة (Compliance & ESG Agent)',
+                role: 'يدقق سلسلة القرارات بالكامل عبر LangSmith لضمان الالتزام بمعايير سلامة الغذاء، ويحسب الأثر الكربوني لإصدار شهادة استدامة ESG فورية للمنشأة.',
+                tools: ['LangSmith Trace Auditor', 'Automated ESG Certificate Generator'],
+                routing: 'يُنهي الدورة ويُصدر شهادة الأثر البيئي الموثقة للمستخدم.'
+            }
+        };
+
+        function inspectAgent(id) {
+            document.querySelectorAll('.arch-card').forEach(c => {
+                c.className = 'arch-card text-right p-5 rounded-3xl bg-cream-50/80 border border-cream-300 hover:border-forest-900 transition-all';
+            });
+            document.getElementById('arch-card-' + id).className = 'arch-card text-right p-5 rounded-3xl bg-cream-50 border-2 border-baked-500 shadow-md transition-all';
+
+            const data = agentsRegistry[id];
+            document.getElementById('arch-inspector-box').innerHTML = `
+                <span class="inline-block px-3 py-1 rounded-xl font-mono text-xs font-bold bg-sage-300/40 text-forest-900 mb-3">${data.badge}</span>
+                <h3 class="font-display font-black text-xl sm:text-2xl text-forest-900 mb-3">${data.title}</h3>
+                <p class="text-sm text-olive-800 leading-relaxed mb-5">${data.role}</p>
+                <div class="space-y-3 pt-4 border-t border-cream-300 text-xs">
+                    <div>
+                        <strong class="text-forest-900">الأدوات المتصلة (Connected Tools):</strong>
+                        <span class="font-mono font-bold text-baked-600 block sm:inline mt-1 sm:mt-0 mr-1">${data.tools.join('  •  ')}</span>
+                    </div>
+                    <div>
+                        <strong class="text-forest-900">منطق التوجيه (Routing Logic):</strong>
+                        <span class="text-olive-800 block sm:inline mt-1 sm:mt-0 mr-1">${data.routing}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Boot Everything Cleanly
+        window.addEventListener('DOMContentLoaded', () => {
+            // Make sure initial elements that should be visible are marked
+            document.querySelectorAll('.scroll-motion').forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    el.classList.add('in-view');
+                }
+            });
+            startCounters();
+            switchStoryFile('why');
+            inspectAgent(1);
+            syncPartnerBadge();
+            // Do NOT auto-dispatch; start on the form so user can choose then send
+            resetMobileScreen();
+        });
+    </script>
+</body>
+</html>
