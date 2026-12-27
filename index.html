@@ -85,6 +85,9 @@
         header {
             padding-top: env(safe-area-inset-top);
         }
+        footer {
+            padding-bottom: calc(2.5rem + env(safe-area-inset-bottom));
+        }
         h1, h2, h3, h4, .font-display {
             font-family: 'Cairo', sans-serif;
         }
@@ -369,6 +372,46 @@
             }
             .scroll-motion {
                 will-change: auto;
+            }
+        }
+
+        @media (max-width: 767px) {
+            #hero .scroll-motion.anim-right {
+                width: 100%;
+                min-width: 0;
+                justify-self: stretch;
+                align-items: flex-start;
+                text-align: right;
+                direction: rtl;
+            }
+            #hero .scroll-motion.anim-right > div:first-child {
+                align-self: flex-start;
+                max-width: 100%;
+            }
+            #hero .scroll-motion.anim-right > div:nth-child(2) {
+                width: 100%;
+                justify-content: flex-start;
+                text-align: right;
+            }
+            #roadmap .relative.flex.flex-col.items-center.justify-between.gap-6.scroll-motion {
+                align-items: stretch;
+                gap: 0.75rem;
+            }
+            #roadmap .relative.flex.flex-col.items-center.justify-between.gap-6.scroll-motion > .tilt-card {
+                width: 100%;
+            }
+            #roadmap .relative.flex.flex-col.items-center.justify-between.gap-6.scroll-motion > .z-10 {
+                align-self: center;
+            }
+            .mob-link {
+                min-width: 44px;
+                min-height: 44px;
+                padding-block: 0.65rem;
+                -webkit-tap-highlight-color: transparent;
+            }
+            header .overflow-x-auto {
+                -webkit-overflow-scrolling: touch;
+                overscroll-behavior-inline: contain;
             }
         }
 
