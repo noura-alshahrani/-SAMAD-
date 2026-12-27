@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>سَمَاد | SAMAD — منظومة وكلاء الذكاء الاصطناعي لإدارة الفائض الغذائي</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -56,6 +56,34 @@
             background-color: #F4F1EA;
             color: #242617;
             overflow-x: hidden;
+        }
+        html {
+            scroll-padding-top: calc(6rem + env(safe-area-inset-top));
+            -webkit-text-size-adjust: 100%;
+            overflow-x: clip;
+        }
+        img, svg, video, canvas {
+            max-width: 100%;
+        }
+        section, header, footer {
+            min-width: 0;
+        }
+        button, select, input {
+            touch-action: manipulation;
+        }
+        code, .font-mono {
+            overflow-wrap: anywhere;
+        }
+        [id] {
+            scroll-margin-top: calc(6rem + env(safe-area-inset-top));
+        }
+        @supports (overflow-x: clip) {
+            html, body {
+                overflow-x: clip;
+            }
+        }
+        header {
+            padding-top: env(safe-area-inset-top);
         }
         h1, h2, h3, h4, .font-display {
             font-family: 'Cairo', sans-serif;
@@ -305,6 +333,62 @@
             #simulator .backstage-wrapper { order: 2; }
         }
 
+        @media (max-width: 639px) {
+            html {
+                scroll-padding-top: calc(7rem + env(safe-area-inset-top));
+            }
+            [id] {
+                scroll-margin-top: calc(7rem + env(safe-area-inset-top));
+            }
+            #hero h1 {
+                font-size: clamp(3rem, 15vw, 4.5rem);
+            }
+            #story .grid.grid-cols-3 > button {
+                min-width: 0;
+                padding: 0.75rem 0.5rem;
+                overflow-wrap: anywhere;
+            }
+            #story .grid.grid-cols-3 > button > div:first-child {
+                font-size: 0.55rem;
+                line-height: 1.35;
+            }
+            #story .grid.grid-cols-3 > button > div:last-child {
+                font-size: 0.75rem;
+                line-height: 1.5;
+            }
+            #simulator .simulator-split {
+                gap: 1.25rem;
+            }
+            #simulator .phone-column,
+            #simulator .backstage-wrapper {
+                min-width: 0;
+                max-width: 100%;
+            }
+            #simulator .overflow-x-auto table {
+                min-width: 640px;
+            }
+            .scroll-motion {
+                will-change: auto;
+            }
+        }
+
+        @media (max-width: 380px) {
+            header .brand-lockup {
+                gap: 0.35rem;
+            }
+            header .brand-arabic {
+                font-size: 1.2rem;
+            }
+            header .brand-english {
+                font-size: 0.6rem;
+            }
+            header .header-cta {
+                gap: 0.3rem;
+                padding: 0.45rem 0.5rem;
+                font-size: 0.6rem;
+            }
+        }
+
     </style>
 </head>
 <body class="botanical-grid antialiased selection:bg-sage-300 selection:text-forest-950">
@@ -320,7 +404,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 sm:h-20">
                 <!-- Brand Identity -->
-                <button type="button" onclick="scrollToSection('hero')" class="flex items-center gap-3 group text-right focus:outline-none">
+                <button type="button" onclick="scrollToSection('hero')" class="brand-lockup flex items-center gap-3 group text-right focus:outline-none">
                     <div class="w-11 h-11 rounded-2xl bg-forest-900 flex items-center justify-center shadow-md group-hover:rotate-6 transition-transform">
                         <svg class="w-6 h-6 text-sage-300" viewBox="0 0 36 36" fill="none">
                             <path d="M7 22C11 22 12.5 18 15 18C17.5 18 18.5 22 21.5 22C24.5 22 26 16 29 14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
@@ -330,8 +414,8 @@
                     </div>
                     <div>
                         <div class="flex items-center gap-2">
-                            <span class="font-display font-black text-2xl text-forest-900">سَمَاد</span>
-                            <span class="font-mono text-xs font-bold tracking-widest text-baked-600 border-r border-cream-300 pr-2">SAMAD</span>
+                            <span class="brand-arabic font-display font-black text-2xl text-forest-900">سَمَاد</span>
+                            <span class="brand-english font-mono text-xs font-bold tracking-widest text-baked-600 border-r border-cream-300 pr-2">SAMAD</span>
                         </div>
                         <p class="text-[11px] text-olive-800 hidden sm:block">منظومة وكلاء الذكاء الاصطناعي لإدارة الفائض الغذائي</p>
                     </div>
@@ -359,7 +443,7 @@
                 </nav>
 
                 <!-- Action CTA -->
-                <button type="button" onclick="scrollToSection('simulator')" class="px-4 sm:px-5 py-2.5 rounded-2xl bg-baked-500 hover:bg-baked-400 text-forest-950 font-display font-extrabold text-xs sm:text-sm shadow-md hover:-translate-y-0.5 transition-all flex items-center gap-2">
+                <button type="button" onclick="scrollToSection('simulator')" class="header-cta px-4 sm:px-5 py-2.5 rounded-2xl bg-baked-500 hover:bg-baked-400 text-forest-950 font-display font-extrabold text-xs sm:text-sm shadow-md hover:-translate-y-0.5 transition-all flex items-center gap-2">
                     <span>جرّب المحاكي الحي</span>
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                 </button>
